@@ -2,18 +2,23 @@
 
 import React from 'react';
 import Image from 'next/image';
-import { useRouter } from 'next/navigation';
-import { Box, Container, Typography, Button, Grid, Divider } from '@mui/material';
+import { Box, Container, Typography, Button, Grid } from '@mui/material';
 import { motion } from 'framer-motion';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
+import WhatsAppIcon from '@mui/icons-material/WhatsApp';
 import { projectData } from '@/data/projectData';
+import site from '@/data/site';
 
 export default function Hero() {
     const { hero } = projectData;
-    const router = useRouter();
 
     const handleExploreClick = () => {
-        router.push('/upcoming-projects');
+        document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+
+    const handleWhatsAppClick = () => {
+        const message = encodeURIComponent('Hi 10KPlots, I would like to know more about your available projects.');
+        window.open(`${site.whatsappUrl}?text=${message}`, '_blank');
     };
 
     return (
@@ -21,7 +26,7 @@ export default function Hero() {
             id="home"
             sx={{
                 position: 'relative',
-                minHeight: '100vh',
+                minHeight: { xs: 'auto', md: '82vh' },
                 width: '100vw',
                 display: 'flex',
                 flexDirection: 'column',
@@ -57,7 +62,7 @@ export default function Hero() {
                                         fontSize: { xs: '0.75rem', sm: '0.85rem' }
                                     }}
                                 >
-                                    EXCLUSIVELY PLOTTED LANDS
+                                    10KPLOTS PROJECTS
                                 </Typography>
                             </Box>
 
@@ -78,11 +83,7 @@ export default function Hero() {
                                         fontFamily: '"Poppins", sans-serif'
                                     }}
                                 >
-                                    {hero.title.split('. ').map((part, i) => (
-                                        <span key={i} style={{ display: 'block' }}>
-                                            {part}{i === 0 ? '.' : ''}
-                                        </span>
-                                    ))}
+                                    Find a Plot.<br />Build Your Future.
                                 </Typography>
                             </motion.div>
 
@@ -103,7 +104,7 @@ export default function Hero() {
                                         lineHeight: 1.8
                                     }}
                                 >
-                                    {hero.subheading}
+                                    Explore carefully selected plotted developments in growing locations.
                                 </Typography>
                             </motion.div>
 
@@ -113,21 +114,10 @@ export default function Hero() {
                                 animate={{ opacity: 1 }}
                                 transition={{ duration: 1, delay: 0.6 }}
                             >
-                                <Button
-                                    variant="contained"
-                                    color="secondary"
-                                    onClick={handleExploreClick}
-                                    endIcon={<ArrowForwardIcon />}
-                                    sx={{
-                                        padding: '18px 48px',
-                                        fontSize: '0.9rem',
-                                        letterSpacing: '0.2em',
-                                        borderRadius: '4px',
-                                        color: '#FFFFFF'
-                                    }}
-                                >
-                                    View Upcoming Projects
-                                </Button>
+                                <Box sx={{ display: 'flex', gap: 2, flexWrap: 'wrap' }}>
+                                    <Button variant="contained" color="secondary" onClick={handleExploreClick} endIcon={<ArrowForwardIcon />} sx={{ padding: '18px 32px', fontSize: '0.8rem', letterSpacing: '0.15em', borderRadius: '4px', color: '#FFFFFF' }}>View Projects</Button>
+                                    <Button variant="outlined" onClick={handleWhatsAppClick} startIcon={<WhatsAppIcon />} sx={{ padding: '18px 28px', fontSize: '0.8rem', letterSpacing: '0.15em', borderRadius: '4px', borderColor: '#C59D5F', color: '#C59D5F', '&:hover': { borderColor: '#B68A45', backgroundColor: '#B68A45', color: '#FFFFFF' } }}>WhatsApp Us</Button>
+                                </Box>
                             </motion.div>
                         </Box>
                     </Grid>
@@ -169,45 +159,6 @@ export default function Hero() {
                 </Grid>
 
 
-
-                {/* Architectural Statistics Dashboard */}
-                <Box sx={{ borderTop: '1px solid #E7E5E4', pt: 6 }}>
-                    <Grid container spacing={4}>
-                        {hero.stats.map((stat, idx) => (
-                            <Grid size={{ xs: 6, md: 3 }} key={idx}>
-                                <Box>
-                                    <Typography
-                                        variant="h3"
-                                        sx={{
-                                            color: '#C59D5F',
-                                            fontWeight: 600,
-                                            fontSize: { xs: '1.35rem', sm: '1.6rem', md: '2rem' },
-                                            lineHeight: 1.2,
-                                            fontFamily: '"Poppins", sans-serif',
-                                            mb: 1,
-                                            textTransform: 'uppercase',
-                                            letterSpacing: '0.05em'
-                                        }}
-                                    >
-                                        {stat.value}
-                                    </Typography>
-                                    <Typography
-                                        variant="body2"
-                                        sx={{
-                                            color: '#64748B',
-                                            fontSize: '0.75rem',
-                                            letterSpacing: '0.12em',
-                                            textTransform: 'uppercase',
-                                            fontFamily: '"Inter", sans-serif'
-                                        }}
-                                    >
-                                        {stat.label}
-                                    </Typography>
-                                </Box>
-                            </Grid>
-                        ))}
-                    </Grid>
-                </Box>
 
             </Container>
         </Box>

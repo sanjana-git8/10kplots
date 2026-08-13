@@ -6,12 +6,8 @@ import { Box } from '@mui/material';
 // Import our custom premium UI blocks
 import Navbar from '@/components/navbar';
 import Hero from '@/components/Hero';
-import Story from '@/components/Story';
-import FeaturedProject from '@/components/FeaturedProject';
-import WhyInvest from '@/components/WhyInvest';
-import MasterPlan from '@/components/MasterPlan';
-import Gallery from '@/components/Gallery';
-import Location from '@/components/Location';
+import ProjectCards from '@/components/ProjectCards';
+import SimpleAbout from '@/components/SimpleAbout';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
 import FloatingWhatsApp from '@/components/FloatingWhatsApp';
@@ -32,30 +28,10 @@ export default function Home() {
             {/* Premium Navigation Hub */}
             <Navbar />
 
-            {/* Narrative Section Sequence */}
-            <Box component="main" sx={{ flexGrow: 1 }}>
-                {/* Section 1: Cinematic Entry Gate */}
+                <Box component="main" sx={{ flexGrow: 1 }}>
                 <Hero />
-
-                {/* Section 2: Heritage brand storytelling block */}
-                <Story />
-
-                {/* Section 3: flagship project detail deck */}
-                <FeaturedProject />
-
-                {/* Section 3.5: Strategic Investment Benefits */}
-                <WhyInvest />
-
-                {/* Section 4: Multi-level Interactive blueprint viewer */}
-                <MasterPlan />
-
-                {/* Section 5: Masonry photography exhibit */}
-                <Gallery />
-
-                {/* Section 6: Location proximity & mapping coordinate matrix */}
-                <Location />
-
-                {/* Section 7: Conversions & private client advisory desk */}
+                <ProjectCards />
+                <SimpleAbout />
                 <Contact />
             </Box>
 

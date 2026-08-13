@@ -3,12 +3,12 @@
 import React from 'react';
 import { Box, Container, Grid, Typography, Divider } from '@mui/material';
 import { usePathname, useRouter } from 'next/navigation';
-import { projectData } from '@/data/projectData';
 import site from '@/data/site';
 import Image from 'next/image';
 
 const footerNavItems = [
     { label: 'Home', id: 'home' },
+    { label: 'Projects', id: 'projects' },
     { label: 'Upcoming', id: 'upcoming-projects', isRoute: true },
     { label: 'Partners', id: 'partners', isRoute: true },
     { label: 'Refer & Earn', id: 'referrals', isRoute: true },
@@ -16,7 +16,6 @@ const footerNavItems = [
 ];
 
 export default function Footer() {
-    const { reraNumber } = projectData;
     const pathname = usePathname();
     const router = useRouter();
 

@@ -10,7 +10,7 @@ import WhatsAppIcon from '@mui/icons-material/WhatsApp';
 const reasons = [
     { title: 'Verified Projects', text: 'Clear project details and approvals in one place.', icon: <VerifiedIcon /> },
     { title: 'Growing Locations', text: 'Explore plots in areas with useful connectivity.', icon: <LocationOnIcon /> },
-    { title: 'Clear Information', text: 'See the price, location, and project status before you decide.', icon: <DescriptionIcon /> },
+    { title: 'Clear Information', text: 'See the location, approvals, and project status before you decide.', icon: <DescriptionIcon /> },
     { title: 'Direct Support', text: 'Talk to our team directly on WhatsApp.', icon: <WhatsAppIcon /> },
 ];
 

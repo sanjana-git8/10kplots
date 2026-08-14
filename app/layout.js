@@ -33,7 +33,7 @@ export const metadata = {
         siteName: '10KPlots',
         images: [
             {
-                url: "/images/og-image.jpg",
+                url: "/Snycon United Serenity/gallery1.avif",
                 width: 1200,
                 height: 630,
                 alt: '10KPlots Premium Entryway',
@@ -46,7 +46,7 @@ export const metadata = {
         card: "summary_large_image",
         title: "10KPlots - Invest in Land. Invest in Life.",
         description: "Premium plotted developments crafted for modern families, smart investors and lasting value.",
-        images: ["/images/og-image.jpg"],
+        images: ["/Snycon United Serenity/gallery1.avif"],
     },
     robots: {
         index: true,

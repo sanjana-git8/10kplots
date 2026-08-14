@@ -10,8 +10,8 @@ import FullscreenIcon from '@mui/icons-material/Fullscreen';
 import DownloadIcon from '@mui/icons-material/Download';
 import { projectData } from '@/data/projectData';
 
-export default function MasterPlan() {
-    const { featuredProject } = projectData;
+export default function MasterPlan({ project }) {
+    const featuredProject = (project && project.masterPlanImage) ? project : projectData.featuredProject;
     const [isFullscreen, setIsFullscreen] = useState(false);
     const [zoomLevel, setZoomLevel] = useState(1);
 
@@ -246,7 +246,7 @@ export default function MasterPlan() {
                             letterSpacing: '0.1em',
                         }}
                     >
-                        SNYCON UNITED SERENITY - MASTER PLAN
+                        {featuredProject.name ? `${featuredProject.name.toUpperCase()} - MASTER PLAN` : 'SNYCON UNITED SERENITY - MASTER PLAN'}
                     </Typography>
                     <Box sx={{ display: 'flex', gap: 2, alignItems: 'center' }}>
                         <Box

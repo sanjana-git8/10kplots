@@ -8,6 +8,7 @@ import Navbar from '@/components/navbar';
 import Hero from '@/components/Hero';
 import ProjectCards from '@/components/ProjectCards';
 import SimpleAbout from '@/components/SimpleAbout';
+import WhyInvest from '@/components/WhyInvest';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
 import FloatingWhatsApp from '@/components/FloatingWhatsApp';
@@ -32,6 +33,7 @@ export default function Home() {
                 <Hero />
                 <ProjectCards />
                 <SimpleAbout />
+                <WhyInvest />
                 <Contact />
             </Box>
 

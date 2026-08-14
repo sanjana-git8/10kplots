@@ -8,8 +8,13 @@ import AccessTimeIcon from '@mui/icons-material/AccessTime';
 import LocationOnIcon from '@mui/icons-material/LocationOn';
 import { projectData } from '@/data/projectData';
 
-export default function Location() {
-    const { location } = projectData;
+export default function Location({ project }) {
+    const location = (project && project.landmarks && project.landmarks.length > 0) ? {
+        mapEmbedUrl: project.mapEmbedUrl || '',
+        mapLink: project.mapLink || '',
+        hubs: project.landmarks,
+        description: project.locationDescription
+    } : projectData.location;
 
     const handleOpenMap = () => {
         window.open(location.mapLink, '_blank');
@@ -69,6 +74,20 @@ export default function Location() {
                     >
                         Malur, Kolar — Bengaluru Eastern Growth Corridor
                     </Typography>
+                    {project && project.location && (
+                        <Typography
+                            variant="subtitle2"
+                            sx={{
+                                fontFamily: '"Inter", sans-serif',
+                                color: '#64748B',
+                                fontSize: '1rem',
+                                fontWeight: 400,
+                                mt: 0.5
+                            }}
+                        >
+                            {project.name}
+                        </Typography>
+                    )}
                 </Box>
 
                 {/* Layout Grid: Map and Connectivity side-by-side */}
@@ -96,17 +115,51 @@ export default function Location() {
                                     backgroundColor: '#FFFFFF'
                                 }}
                             >
-                                {/* Embed Google Maps */}
-                                <iframe
-                                    title="10KPlots Malur Location Map"
-                                    src={location.mapEmbedUrl}
-                                    width="100%"
-                                    height="100%"
-                                    style={{ border: 0 }}
-                                    allowFullScreen=""
-                                    loading="lazy"
-                                    referrerPolicy="no-referrer-when-downgrade"
-                                />
+                                {location.mapEmbedUrl ? (
+                                    <iframe
+                                        title={`${project && project.name ? project.name : '10KPlots'} Location Map`}
+                                        src={location.mapEmbedUrl}
+                                        width="100%"
+                                        height="100%"
+                                        style={{ border: 0 }}
+                                        allowFullScreen=""
+                                        loading="lazy"
+                                        referrerPolicy="no-referrer-when-downgrade"
+                                    />
+                                ) : (
+                                    <Box sx={{
+                                        width: '100%', height: '100%',
+                                        display: 'flex', flexDirection: 'column',
+                                        alignItems: 'center', justifyContent: 'center',
+                                        background: 'linear-gradient(135deg, #F5F5F2 0%, #EAEAE6 100%)',
+                                        gap: 3, p: 4
+                                    }}>
+                                        <LocationOnIcon sx={{ fontSize: '3.5rem', color: '#C59D5F' }} />
+                                        <Box sx={{ textAlign: 'center' }}>
+                                            <Typography sx={{ fontFamily: '"Poppins", sans-serif', fontWeight: 600, color: '#0F172A', fontSize: '1.3rem', mb: 0.5 }}>
+                                                {project && project.name ? project.name : 'Project Location'}
+                                            </Typography>
+                                            <Typography sx={{ fontFamily: '"Inter", sans-serif', color: '#64748B', fontSize: '0.95rem' }}>
+                                                {project && project.location ? project.location : ''}
+                                            </Typography>
+                                        </Box>
+                                        {location.mapLink && (
+                                            <Button
+                                                variant="contained"
+                                                startIcon={<DirectionsIcon />}
+                                                onClick={handleOpenMap}
+                                                sx={{
+                                                    backgroundColor: '#C59D5F', color: '#FFFFFF',
+                                                    py: 1.5, px: 4, borderRadius: '4px',
+                                                    fontSize: '0.85rem', letterSpacing: '0.1em',
+                                                    '&:hover': { backgroundColor: '#B68A45' }
+                                                }}
+                                            >
+                                                View on Google Maps
+                                            </Button>
+                                        )}
+                                    </Box>
+                                )}
                             </Box>
                         </motion.div>
                     </Grid>
@@ -142,7 +195,7 @@ export default function Location() {
                                     mb: 5
                                 }}
                             >
-                                Positioned seamlessly close to major micro-markets. Benefit from direct arterial roads, upcoming high-speed transit rings, and rapid industrial-tech corridor integration.
+                                {location.description || 'Positioned seamlessly close to major micro-markets. Benefit from direct arterial roads, upcoming high-speed transit rings, and rapid industrial-tech corridor integration.'}
                             </Typography>
 
                             {/* Distances Grid */}
@@ -200,22 +253,24 @@ export default function Location() {
                             </Box>
 
                             {/* Directions Button */}
-                            <Button
-                                variant="outlined"
-                                color="primary"
-                                startIcon={<DirectionsIcon />}
-                                onClick={handleOpenMap}
-                                sx={{
-                                    py: 2,
-                                    px: 4,
-                                    fontSize: '0.8rem',
-                                    letterSpacing: '0.15em',
-                                    borderRadius: '4px',
-                                    width: { xs: '100%', sm: 'auto' }
-                                }}
-                            >
-                                Get Directions on Maps
-                            </Button>
+                            {location.mapLink && (
+                                <Button
+                                    variant="outlined"
+                                    color="primary"
+                                    startIcon={<DirectionsIcon />}
+                                    onClick={handleOpenMap}
+                                    sx={{
+                                        py: 2,
+                                        px: 4,
+                                        fontSize: '0.8rem',
+                                        letterSpacing: '0.15em',
+                                        borderRadius: '4px',
+                                        width: { xs: '100%', sm: 'auto' }
+                                    }}
+                                >
+                                    Get Directions on Maps
+                                </Button>
+                            )}
 
                         </motion.div>
                     </Grid>

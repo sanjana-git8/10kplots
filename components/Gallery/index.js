@@ -8,8 +8,10 @@ import ArrowBackIosNewIcon from '@mui/icons-material/ArrowBackIosNew';
 import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos';
 import { projectData } from '@/data/projectData';
 
-export default function Gallery() {
-    const { gallery } = projectData;
+export default function Gallery({ project }) {
+    const gallery = (project && project.gallery && project.gallery.length > 0)
+        ? project.gallery
+        : projectData.gallery;
     const [activeImageIndex, setActiveImageIndex] = useState(null);
 
     const handleOpenLightbox = (index) => {

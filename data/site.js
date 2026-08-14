@@ -4,7 +4,8 @@ const site = {
     whatsapp: "919743351519",
     tagline: "Invest in Land. Invest in Life.",
     email: "info@10kplots.in",
-    logo: "/images/logo.png",
+    logo: "/logo.png",
+    website: "www.10kplots.com",
     logoAlt: "10KPlots - Premium Residential Layouts",
 
     menuItems: [

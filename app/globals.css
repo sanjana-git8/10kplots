@@ -8,3 +8,54 @@ body {
   scroll-behavior: smooth;
   background-color: #F8F8F6;
 }
+
+/* Hero cinematic project showcase */
+.tenk-hero-wrap {
+  height: 100vh;
+  height: 100dvh;
+}
+
+.tenk-hero-swiper,
+.tenk-hero-swiper .swiper-wrapper,
+.tenk-hero-swiper .swiper-slide {
+  height: 100%;
+  width: 100%;
+}
+
+.tenk-hero-kenburns {
+  transform: scale(1);
+}
+
+.tenk-hero-swiper .swiper-slide-active .tenk-hero-kenburns {
+  animation: tenkHeroKenBurns 7s ease-out forwards;
+}
+
+@keyframes tenkHeroKenBurns {
+  from { transform: scale(1); }
+  to { transform: scale(1.08); }
+}
+
+.tenk-hero-swiper .swiper-pagination {
+  bottom: 28px !important;
+}
+
+.tenk-hero-swiper .swiper-pagination-bullet {
+  width: 8px;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.55);
+  opacity: 1;
+  margin: 0 5px !important;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tenk-hero-swiper .swiper-pagination-bullet-active {
+  background: #C59D5F;
+  width: 22px;
+  border-radius: 4px;
+}
+
+@media (max-width: 600px) {
+  .tenk-hero-swiper .swiper-pagination {
+    bottom: 18px !important;
+  }
+}

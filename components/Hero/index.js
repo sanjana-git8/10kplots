@@ -1,166 +1,181 @@
 'use client';
 
-import React from 'react';
+import React, { useRef } from 'react';
 import Image from 'next/image';
-import { Box, Container, Typography, Button, Grid } from '@mui/material';
-import { motion } from 'framer-motion';
-import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
-import WhatsAppIcon from '@mui/icons-material/WhatsApp';
-import { projectData } from '@/data/projectData';
-import site from '@/data/site';
+import { Box, IconButton } from '@mui/material';
+import LocationOnIcon from '@mui/icons-material/LocationOn';
+import ArrowBackIosNewIcon from '@mui/icons-material/ArrowBackIosNew';
+import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos';
+import { Swiper, SwiperSlide } from 'swiper/react';
+import { Autoplay, Pagination, Navigation, Keyboard } from 'swiper/modules';
+import { projects } from '@/data/projects';
+
+import 'swiper/css';
+import 'swiper/css/pagination';
+import 'swiper/css/navigation';
+
+// Hero uses its own image pick + crop focus per project — the card/detail
+// image (project.image) is chosen for a different context (some are
+// portrait, some carry printed marketing text) and doesn't always suit a
+// full-bleed cinematic background.
+const heroOverrides = {
+    'snycon-united-serenity': { image: '/Snycon United Serenity/gallery-1.avif', focal: 'center 40%' },
+    'snycon-green-avenue': { image: '/Snycon_Green_Avenue/g-3.jpeg', focal: 'center' },
+    'snycon-green-woods': { focal: 'center 46%' },
+    'rubricon-greens': { focal: 'center' },
+    'eden-gardenia': { focal: 'center 55%' },
+    'raksha-homes': { focal: 'center 38%' },
+};
+
+const slides = projects.map((project) => {
+    const override = heroOverrides[project.slug] || {};
+    return {
+        slug: project.slug,
+        image: override.image || project.image,
+        focal: override.focal || 'center',
+        name: project.name,
+        location: project.location,
+    };
+});
 
 export default function Hero() {
-    const { hero } = projectData;
-
-    const handleExploreClick = () => {
-        document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    };
-
-    const handleWhatsAppClick = () => {
-        const message = encodeURIComponent('Hi 10KPlots, I would like to know more about your available projects.');
-        window.open(`${site.whatsappUrl}?text=${message}`, '_blank');
-    };
+    const prevRef = useRef(null);
+    const nextRef = useRef(null);
 
     return (
-        <Box
-            id="home"
-            sx={{
-                position: 'relative',
-                minHeight: { xs: 'auto', md: '82vh' },
-                width: '100vw',
-                display: 'flex',
-                flexDirection: 'column',
-                justifyContent: 'center',
-                overflow: 'hidden',
-                backgroundColor: '#FFFFFF',
-                pt: { xs: 12, md: 16 },
-                pb: { xs: 8, md: 12 }
-            }}
-        >
-            {/* Main Container Workspace */}
-            <Container maxWidth="xl" sx={{ position: 'relative', zIndex: 3, flexGrow: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-                <Grid container spacing={{ xs: 6, md: 8 }} sx={{ alignItems: 'center', mb: 6, mt: { xs: 2, md: 4 } }}>
-                    
-                    {/* Left Column: Premium Brand Text */}
-                    <Grid size={{ xs: 12, md: 7 }}>
-                        <Box>
-                            {/* Animated Accent Line & Tagline */}
-                            <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, mb: 3 }}>
-                                <motion.div
-                                    initial={{ width: 0 }}
-                                    animate={{ width: '40px' }}
-                                    transition={{ duration: 1, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                                    style={{ height: '1px', backgroundColor: '#C59D5F' }}
-                                />
-                                <Typography
-                                    variant="overline"
-                                    sx={{
-                                        fontFamily: '"Inter", sans-serif',
-                                        letterSpacing: '0.4em',
-                                        color: '#C59D5F',
-                                        fontWeight: 600,
-                                        fontSize: { xs: '0.75rem', sm: '0.85rem' }
-                                    }}
-                                >
-                                    10KPLOTS PROJECTS
-                                </Typography>
-                            </Box>
+        <Box id="home" className="tenk-hero-wrap" sx={{ position: 'relative', width: '100vw', overflow: 'hidden', backgroundColor: '#0F172A' }}>
+            <Swiper
+                className="tenk-hero-swiper"
+                modules={[Autoplay, Pagination, Navigation, Keyboard]}
+                speed={1000}
+                loop
+                autoplay={{ delay: 5500, disableOnInteraction: true }}
+                keyboard={{ enabled: true }}
+                pagination={{ clickable: true }}
+                navigation={{ prevEl: prevRef.current, nextEl: nextRef.current }}
+                onBeforeInit={(swiper) => {
+                    swiper.params.navigation.prevEl = prevRef.current;
+                    swiper.params.navigation.nextEl = nextRef.current;
+                }}
+            >
+                {slides.map((slide, idx) => (
+                    <SwiperSlide key={slide.slug}>
+                        <Box sx={{ position: 'relative', width: '100%', height: '100%' }}>
+                            {/* Full-bleed project image */}
+                            <Image
+                                src={slide.image}
+                                alt={`${slide.name} - ${slide.location}`}
+                                fill
+                                priority={idx === 0}
+                                loading={idx === 0 ? undefined : 'eager'}
+                                quality={90}
+                                sizes="100vw"
+                                className="tenk-hero-kenburns"
+                                style={{ objectFit: 'cover', objectPosition: slide.focal }}
+                            />
 
-                            {/* Hero Main Heading */}
-                            <motion.div
-                                initial={{ opacity: 0, y: 30 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                transition={{ duration: 1, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                            >
-                                <Typography
-                                    variant="h1"
-                                    sx={{
-                                        color: '#0F172A',
-                                        fontSize: { xs: '2.5rem', sm: '3.5rem', md: '4.5rem', lg: '5rem' },
-                                        lineHeight: 1.1,
-                                        fontWeight: 700,
-                                        mb: 3,
-                                        fontFamily: '"Poppins", sans-serif'
-                                    }}
-                                >
-                                    Find a Plot.<br />Build Your Future.
-                                </Typography>
-                            </motion.div>
-
-                            {/* Subtitle Presentation */}
-                            <motion.div
-                                initial={{ opacity: 0, y: 20 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                transition={{ duration: 1, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
-                            >
-                                <Typography
-                                    variant="body1"
-                                    sx={{
-                                        color: '#64748B',
-                                        fontSize: { xs: '1rem', sm: '1.15rem', md: '1.25rem' },
-                                        fontWeight: 300,
-                                        mb: 6,
-                                        fontFamily: '"Inter", sans-serif',
-                                        lineHeight: 1.8
-                                    }}
-                                >
-                                    Explore carefully selected plotted developments in growing locations.
-                                </Typography>
-                            </motion.div>
-
-                            {/* Luxury CTA Action Trigger */}
-                            <motion.div
-                                initial={{ opacity: 0 }}
-                                animate={{ opacity: 1 }}
-                                transition={{ duration: 1, delay: 0.6 }}
-                            >
-                                <Box sx={{ display: 'flex', gap: 2, flexWrap: 'wrap' }}>
-                                    <Button variant="contained" color="secondary" onClick={handleExploreClick} endIcon={<ArrowForwardIcon />} sx={{ padding: '18px 32px', fontSize: '0.8rem', letterSpacing: '0.15em', borderRadius: '4px', color: '#FFFFFF' }}>View Projects</Button>
-                                    <Button variant="outlined" onClick={handleWhatsAppClick} startIcon={<WhatsAppIcon />} sx={{ padding: '18px 28px', fontSize: '0.8rem', letterSpacing: '0.15em', borderRadius: '4px', borderColor: '#C59D5F', color: '#C59D5F', '&:hover': { borderColor: '#B68A45', backgroundColor: '#B68A45', color: '#FFFFFF' } }}>WhatsApp Us</Button>
-                                </Box>
-                            </motion.div>
-                        </Box>
-                    </Grid>
-
-                    {/* Right Column: Hero Banner Image Showcase */}
-                    <Grid size={{ xs: 12, md: 5 }} sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                        <motion.div 
-                            initial={{ opacity: 0, scale: 0.95 }}
-                            animate={{ opacity: 1, scale: 1 }}
-                            transition={{ duration: 1, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
-                            style={{ width: '100%' }}
-                        >
+                            {/* Subtle dark gradient — stronger behind the left-side text and screen edges */}
                             <Box
                                 sx={{
-                                    position: 'relative',
-                                    width: '100%',
-                                    aspectRatio: { xs: '16/10', md: '4/3' },
-                                    borderRadius: '8px',
-                                    overflow: 'hidden',
-                                    border: '1px solid rgba(197, 157, 95, 0.25)',
-                                    boxShadow: '0 20px 40px -15px rgba(0, 0, 0, 0.6)'
+                                    position: 'absolute',
+                                    inset: 0,
+                                    background: `linear-gradient(90deg, rgba(15,23,42,0.68) 0%, rgba(15,23,42,0.32) 42%, rgba(15,23,42,0.05) 65%, rgba(15,23,42,0.15) 100%),
+                                                 linear-gradient(180deg, rgba(15,23,42,0.4) 0%, rgba(15,23,42,0) 25%, rgba(15,23,42,0) 65%, rgba(15,23,42,0.6) 100%)`,
+                                    pointerEvents: 'none',
+                                }}
+                            />
+
+                            {/* Project name + location — consistent position, left side */}
+                            <Box
+                                sx={{
+                                    position: 'absolute',
+                                    top: { xs: '30%', md: '42%' },
+                                    left: { xs: '6%', md: '8%' },
+                                    transform: 'translateY(-50%)',
+                                    maxWidth: { xs: '88%', sm: '520px', md: '620px' },
+                                    textAlign: 'left',
                                 }}
                             >
-                                <Image
-                                    src={hero.bgImage}
-                                    alt="Cinematic entryway to premium plotted development"
-                                    title="Snycon United Serenity - Grand Entryway Gate"
-                                    fill
-                                    quality={90}
-                                    priority
-                                    style={{
-                                        objectFit: "cover"
+                                <Box
+                                    component="h1"
+                                    sx={{
+                                        m: 0,
+                                        color: '#FFFFFF',
+                                        fontFamily: '"Poppins", sans-serif',
+                                        fontWeight: 600,
+                                        textTransform: 'uppercase',
+                                        letterSpacing: { xs: '0.01em', md: '0.02em' },
+                                        fontSize: { xs: '1.9rem', sm: '2.5rem', md: '3.1rem', lg: '3.5rem' },
+                                        lineHeight: 1.15,
+                                        textShadow: '0 4px 24px rgba(0,0,0,0.4)',
                                     }}
-                                />
+                                >
+                                    {slide.name}
+                                </Box>
+                                <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.75, mt: { xs: 1.25, md: 2 } }}>
+                                    <LocationOnIcon sx={{ color: '#C59D5F', fontSize: { xs: '1.1rem', md: '1.35rem' } }} />
+                                    <Box
+                                        component="p"
+                                        sx={{
+                                            m: 0,
+                                            color: '#C59D5F',
+                                            fontFamily: '"Inter", sans-serif',
+                                            fontWeight: 500,
+                                            letterSpacing: '0.06em',
+                                            fontSize: { xs: '0.95rem', sm: '1.1rem', md: '1.25rem' },
+                                            textShadow: '0 2px 16px rgba(0,0,0,0.4)',
+                                        }}
+                                    >
+                                        {slide.location}
+                                    </Box>
+                                </Box>
                             </Box>
-                        </motion.div>
-                    </Grid>
+                        </Box>
+                    </SwiperSlide>
+                ))}
 
-                </Grid>
-
-
-
-            </Container>
+                {/* Minimal navigation arrows */}
+                <IconButton
+                    ref={prevRef}
+                    aria-label="Previous project"
+                    sx={{
+                        display: { xs: 'none', sm: 'flex' },
+                        position: 'absolute',
+                        left: { sm: 16, md: 32 },
+                        top: '50%',
+                        transform: 'translateY(-50%)',
+                        zIndex: 5,
+                        color: '#FFFFFF',
+                        border: '1px solid rgba(248, 250, 252, 0.2)',
+                        backgroundColor: 'rgba(15, 23, 42, 0.35)',
+                        backdropFilter: 'blur(8px)',
+                        p: 1.5,
+                        '&:hover': { backgroundColor: 'rgba(197, 157, 95, 0.35)', borderColor: '#C59D5F' },
+                    }}
+                >
+                    <ArrowBackIosNewIcon fontSize="small" />
+                </IconButton>
+                <IconButton
+                    ref={nextRef}
+                    aria-label="Next project"
+                    sx={{
+                        display: { xs: 'none', sm: 'flex' },
+                        position: 'absolute',
+                        right: { sm: 16, md: 32 },
+                        top: '50%',
+                        transform: 'translateY(-50%)',
+                        zIndex: 5,
+                        color: '#FFFFFF',
+                        border: '1px solid rgba(248, 250, 252, 0.2)',
+                        backgroundColor: 'rgba(15, 23, 42, 0.35)',
+                        backdropFilter: 'blur(8px)',
+                        p: 1.5,
+                        '&:hover': { backgroundColor: 'rgba(197, 157, 95, 0.35)', borderColor: '#C59D5F' },
+                    }}
+                >
+                    <ArrowForwardIosIcon fontSize="small" />
+                </IconButton>
+            </Swiper>
         </Box>
     );
 }

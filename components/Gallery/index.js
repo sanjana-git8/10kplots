@@ -141,7 +141,7 @@ export default function Gallery({ project }) {
                                             className="gallery-img-bg"
                                             src={image.url}
                                             alt={image.title}
-                                            title={`Snycon United Serenity - ${image.title}`}
+                                            title={`${project?.name || '10KPlots'} - ${image.title}`}
                                             sx={{
                                                 width: '100%',
                                                 height: '100%',

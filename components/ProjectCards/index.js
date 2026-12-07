@@ -3,7 +3,7 @@
 import React from 'react';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
-import { Box, Button, Card, CardContent, Chip, Container, Grid, Typography, List, ListItem, ListItemIcon, ListItemText } from '@mui/material';
+import { Box, Button, Card, CardContent, Container, Grid, Typography, List, ListItem, ListItemIcon, ListItemText } from '@mui/material';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import LocationOnIcon from '@mui/icons-material/LocationOn';
 import FiberManualRecordIcon from '@mui/icons-material/FiberManualRecord';
@@ -23,14 +23,14 @@ export default function ProjectCards() {
                         Our Projects
                     </Typography>
                     <Typography sx={{ color: '#64748B', fontFamily: '"Inter", sans-serif', fontSize: { xs: '1rem', md: '1.1rem' }, lineHeight: 1.8 }}>
-                        Explore our current and upcoming plotted developments.
+                        One carefully selected project, with clear details on plot sizes, approvals and location.
                     </Typography>
                 </Box>
 
-                <Grid container spacing={4}>
+                <Grid container spacing={4} sx={{ justifyContent: 'center' }}>
                     {projects.map((project) => (
-                        <Grid size={{ xs: 12, sm: 6, md: 4 }} key={project.slug}>
-                            <Card elevation={0} sx={{ borderRadius: '8px', overflow: 'hidden', border: '1px solid #E7E5E4', backgroundColor: '#FFFFFF', height: '100%', display: 'flex', flexDirection: 'column' }}>
+                        <Grid size={{ xs: 12, sm: 10, md: 8, lg: 6 }} key={project.slug}>
+                            <Card className="tenk-project-card" elevation={0} sx={{ borderRadius: '8px', overflow: 'hidden', border: '1px solid #E7E5E4', backgroundColor: '#FFFFFF', height: '100%', display: 'flex', flexDirection: 'column' }}>
                                 <Box onClick={() => router.push(`/projects/${project.slug}`)} sx={{ position: 'relative', minHeight: 260, cursor: 'pointer' }}>
                                     <Image src={project.image} alt={project.name} fill sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw" style={{ objectFit: 'cover' }} />
                                     <Box sx={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(15,23,42,0.05) 30%, rgba(15,23,42,0.72) 100%)' }} />
@@ -57,7 +57,7 @@ export default function ProjectCards() {
                                                 </ListItemIcon>
                                                 <ListItemText 
                                                     primary={highlight} 
-                                                    primaryTypographyProps={{ sx: { color: '#64748B', fontFamily: '"Inter", sans-serif', fontSize: '0.9rem' } }} 
+                                                    slotProps={{ primary: { sx: { color: '#64748B', fontFamily: '"Inter", sans-serif', fontSize: '0.9rem' } } }}
                                                 />
                                             </ListItem>
                                         ))}

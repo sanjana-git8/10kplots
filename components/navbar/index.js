@@ -22,9 +22,9 @@ import CloseIcon from '@mui/icons-material/Close';
 
 const navItems = [
     { label: 'Home', id: 'home' },
+    { label: 'Find a Plot', id: 'plot-finder' },
     { label: 'Projects', id: 'projects' },
-    { label: 'Partners', id: 'partners', isRoute: true },
-    { label: 'Refer & Earn', id: 'referrals', isRoute: true }
+    { label: 'Contact', id: 'contact' },
 ];
 
 export default function Navbar() {

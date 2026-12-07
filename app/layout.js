@@ -18,7 +18,7 @@ const inter = Inter({
 
 export const metadata = {
     title: "10KPlots - Invest in Land. Invest in Life.",
-    description: "Premium plotted developments crafted for modern families, smart investors and lasting value. Discover RERA approved layouts in prime locations like Malur, Kolar.",
+    description: "Explore Snycon Green Woods premium residential villa plots on Kolar Highway, Thoranahalli. Ask 10KPlots about available plot sizes and current pricing.",
     authors: [{ name: '10KPlots' }],
     creator: '10KPlots Dev Team',
     publisher: '10KPlots',
@@ -28,15 +28,15 @@ export const metadata = {
     },
     openGraph: {
         title: "10KPlots - Invest in Land. Invest in Life.",
-        description: "Premium plotted developments crafted for modern families, smart investors and lasting value.",
+        description: "Explore Snycon Green Woods premium residential villa plots on Kolar Highway, Thoranahalli.",
         url: "https://10kplots.in",
         siteName: '10KPlots',
         images: [
             {
-                url: "/Snycon United Serenity/gallery1.avif",
+                url: "/Snycon_Green_Woods/Snycon_Green_Woods.jpeg",
                 width: 1200,
                 height: 630,
-                alt: '10KPlots Premium Entryway',
+                alt: 'Snycon Green Woods residential villa plots',
             },
         ],
         locale: 'en_IN',
@@ -45,8 +45,8 @@ export const metadata = {
     twitter: {
         card: "summary_large_image",
         title: "10KPlots - Invest in Land. Invest in Life.",
-        description: "Premium plotted developments crafted for modern families, smart investors and lasting value.",
-        images: ["/Snycon United Serenity/gallery1.avif"],
+        description: "Explore Snycon Green Woods premium residential villa plots on Kolar Highway, Thoranahalli.",
+        images: ["/Snycon_Green_Woods/Snycon_Green_Woods.jpeg"],
     },
     robots: {
         index: true,

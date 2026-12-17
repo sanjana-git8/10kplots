@@ -1,9 +1,7 @@
 import { Box } from '@mui/material';
 
 import Navbar from '@/components/navbar';
-import Hero from '@/components/Hero';
 import PlotFinder from '@/components/PlotFinder';
-import ProjectCards from '@/components/ProjectCards';
 import SimpleAbout from '@/components/SimpleAbout';
 import WhyInvest from '@/components/WhyInvest';
 import Contact from '@/components/Contact';
@@ -26,10 +24,8 @@ export default function Home() {
             {/* Premium Navigation Hub */}
             <Navbar />
 
-                <Box component="main" sx={{ flexGrow: 1 }}>
-                <Hero />
+            <Box component="main" id="home" sx={{ flexGrow: 1 }}>
                 <PlotFinder />
-                <ProjectCards />
                 <SimpleAbout />
                 <WhyInvest />
                 <Contact />

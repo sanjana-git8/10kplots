@@ -11,6 +11,8 @@ import { projectData } from '@/data/projectData';
 export default function FeaturedProject() {
     const { featuredProject, contact } = projectData;
 
+    if (!featuredProject) return null;
+
     const handleMasterPlanScroll = () => {
         const target = document.getElementById('master-plan');
         if (target) {

@@ -8,12 +8,13 @@ import ZoomInIcon from '@mui/icons-material/ZoomIn';
 import ZoomOutIcon from '@mui/icons-material/ZoomOut';
 import FullscreenIcon from '@mui/icons-material/Fullscreen';
 import DownloadIcon from '@mui/icons-material/Download';
-import { projectData } from '@/data/projectData';
 
 export default function MasterPlan({ project }) {
-    const featuredProject = (project && project.masterPlanImage) ? project : projectData.featuredProject;
+    const featuredProject = project;
     const [isFullscreen, setIsFullscreen] = useState(false);
     const [zoomLevel, setZoomLevel] = useState(1);
+
+    if (!featuredProject?.masterPlanImage) return null;
 
     const handleZoomIn = (e) => {
         e.stopPropagation();

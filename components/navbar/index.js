@@ -23,7 +23,6 @@ import CloseIcon from '@mui/icons-material/Close';
 const navItems = [
     { label: 'Home', id: 'home' },
     { label: 'Find a Plot', id: 'plot-finder' },
-    { label: 'Projects', id: 'projects' },
     { label: 'Contact', id: 'contact' },
 ];
 

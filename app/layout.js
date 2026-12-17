@@ -18,7 +18,7 @@ const inter = Inter({
 
 export const metadata = {
     title: "10KPlots - Invest in Land. Invest in Life.",
-    description: "Explore Snycon Green Woods premium residential villa plots on Kolar Highway, Thoranahalli. Ask 10KPlots about available plot sizes and current pricing.",
+    description: "Contact 10KPlots about residential plots, availability and pricing.",
     authors: [{ name: '10KPlots' }],
     creator: '10KPlots Dev Team',
     publisher: '10KPlots',
@@ -28,15 +28,13 @@ export const metadata = {
     },
     openGraph: {
         title: "10KPlots - Invest in Land. Invest in Life.",
-        description: "Explore Snycon Green Woods premium residential villa plots on Kolar Highway, Thoranahalli.",
+        description: "Contact 10KPlots about residential plots, availability and pricing.",
         url: "https://10kplots.in",
         siteName: '10KPlots',
         images: [
             {
-                url: "/Snycon_Green_Woods/Snycon_Green_Woods.jpeg",
-                width: 1200,
-                height: 630,
-                alt: 'Snycon Green Woods residential villa plots',
+                url: "/logo.png",
+                alt: '10KPlots',
             },
         ],
         locale: 'en_IN',
@@ -45,8 +43,8 @@ export const metadata = {
     twitter: {
         card: "summary_large_image",
         title: "10KPlots - Invest in Land. Invest in Life.",
-        description: "Explore Snycon Green Woods premium residential villa plots on Kolar Highway, Thoranahalli.",
-        images: ["/Snycon_Green_Woods/Snycon_Green_Woods.jpeg"],
+        description: "Contact 10KPlots about residential plots, availability and pricing.",
+        images: ["/logo.png"],
     },
     robots: {
         index: true,

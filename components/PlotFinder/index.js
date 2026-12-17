@@ -1,157 +1,83 @@
-'use client';
+﻿'use client';
 
-import React, { useState } from 'react';
-import { Box, Button, Chip, Container, MenuItem, Paper, TextField, Typography } from '@mui/material';
-import WhatsAppIcon from '@mui/icons-material/WhatsApp';
-import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
+import { useState } from 'react';
 import Link from 'next/link';
+import SearchIcon from '@mui/icons-material/Search';
+import WhatsAppIcon from '@mui/icons-material/WhatsApp';
 import site from '@/data/site';
 import { projects } from '@/data/projects';
-
-const locations = [
-    'Bangalore East',
-    'Bangalore Centre',
-    'Hoskote',
-    'Malur',
-    'Kolar',
-    'Bangalore North',
-];
-
-const getPlotArea = (plotSize) => {
-    const dimensions = plotSize.match(/^(\d+)\s*[×x]\s*(\d+)$/i);
-    return dimensions ? Number(dimensions[1]) * Number(dimensions[2]) : null;
-};
-
-const plotAreas = [...new Set(projects.flatMap((project) => project.plotSizes.map(getPlotArea)).filter(Boolean))].sort((a, b) => a - b);
+import { parseQuery, readSize, matchesProject } from './search.mjs';
+import styles from './search.module.css';
 
 export default function PlotFinder() {
-    const [criteria, setCriteria] = useState({ location: '', area: '', budget: '' });
-    const [hasSearched, setHasSearched] = useState(false);
+    const [query, setQuery] = useState('');
+    const [filters, setFilters] = useState(() => parseQuery(''));
+    const [searched, setSearched] = useState(false);
+    const size = readSize(filters.size);
 
-    const matchingProjects = hasSearched
-        ? projects.filter((project) => (
-            (!criteria.location || project.searchLocation === criteria.location)
-            && (!criteria.area || project.plotSizes.some((size) => getPlotArea(size) === Number(criteria.area)))
-        ))
-        : [];
+    function updateQuery(value) {
+        const previous = parseQuery(query);
+        const next = parseQuery(value);
+        setFilters(current => Object.fromEntries(Object.entries(next).map(([key, parsed]) =>
+            [key, parsed === previous[key] ? current[key] : parsed]
+        )));
+        setQuery(value);
+        setSearched(false);
+    }
 
-    const updateCriteria = (field) => (event) => {
-        setCriteria((current) => ({ ...current, [field]: event.target.value }));
-    };
+    function change(field, value) {
+        setFilters(current => ({ ...current, [field]: value }));
+        setSearched(false);
+    }
 
-    const openWhatsApp = (projectName) => {
-        const message = [
-            `Hi 10KPlots, I'm looking for ${projectName ? `a plot at ${projectName}` : 'a plot'}.`,
-            `Preferred location: ${criteria.location || 'Any listed location'}.`,
-            `Plot size: ${criteria.area ? `${criteria.area} sq. ft.` : 'Any size'}.`,
-            `Budget: ${criteria.budget ? `₹${criteria.budget} lakhs` : 'Please share current prices'}.`,
-            'Please share current availability and pricing.',
-        ].join(' ');
-
-        window.open(`${site.whatsappUrl}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
-    };
+    const clarifyBudget = Number(filters.count) > 1 && !!filters.budget && !filters.basis;
+    const matching = searched ? projects.filter(project => matchesProject(project, filters)) : [];
+    const requirements = [
+        'Hello 10KPlots, please check availability for my plot requirements.',
+        query && 'Original request: ' + query,
+        filters.count && 'Number of plots: ' + filters.count,
+        filters.size && 'Size per plot: ' + filters.size + ' (' + size?.area + ' sq ft)',
+        filters.location && 'Preferred area: ' + filters.location,
+        filters.budget && 'Budget: ₹' + filters.budget + ' lakh ' + (filters.basis === 'each' ? 'per plot' : 'total'),
+    ].filter(Boolean).join('\n');
 
     return (
-        <Box id="plot-finder" className="tenk-plot-finder" sx={{ py: { xs: 7, md: 10 }, backgroundColor: '#FFFFFF' }}>
-            <Container maxWidth="lg">
-                <Box sx={{ maxWidth: 700, mb: 4 }}>
-                    <Typography sx={{ color: '#A77C3E', fontFamily: '"Inter", sans-serif', fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', fontSize: '0.8rem' }}>
-                        A simpler way to start
-                    </Typography>
-                    <Typography component="h2" sx={{ color: '#0F172A', fontFamily: '"Poppins", sans-serif', fontWeight: 600, fontSize: { xs: '2rem', md: '2.8rem' }, mt: 1, mb: 1.5 }}>
-                        Find a plot that fits
-                    </Typography>
-                    <Typography sx={{ color: '#64748B', fontFamily: '"Inter", sans-serif', lineHeight: 1.75 }}>
-                        Choose your preferred location, plot size and budget. We’ll confirm current prices and availability with you.
-                    </Typography>
-                </Box>
-
-                <Paper elevation={0} sx={{ p: { xs: 2, sm: 3, md: 4 }, border: '1px solid #E7E5E4', borderRadius: '8px', boxShadow: '0 16px 40px rgba(15,23,42,0.06)' }}>
-                    <Box
-                        component="form"
-                        onSubmit={(event) => {
-                            event.preventDefault();
-                            setHasSearched(true);
-                        }}
-                        sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr', md: '1.1fr 1fr 1fr auto' }, gap: 2, alignItems: 'start' }}
-                    >
-                        <TextField select fullWidth label="Preferred location" value={criteria.location} onChange={updateCriteria('location')}>
-                            <MenuItem value="">Any location</MenuItem>
-                            {locations.map((location) => <MenuItem key={location} value={location}>{location}</MenuItem>)}
-                        </TextField>
-                        <TextField select fullWidth label="Plot size" value={criteria.area} onChange={updateCriteria('area')}>
-                            <MenuItem value="">Any size</MenuItem>
-                            {plotAreas.map((area) => <MenuItem key={area} value={area}>{area.toLocaleString('en-IN')} sq. ft.</MenuItem>)}
-                        </TextField>
-                        <TextField
-                            fullWidth
-                            type="number"
-                            label="Your budget (₹ lakhs)"
-                            value={criteria.budget}
-                            onChange={updateCriteria('budget')}
-                            slotProps={{ htmlInput: { min: 0, step: 1 } }}
-                            helperText="We’ll check current prices against it."
-                        />
-                        <Button type="submit" variant="contained" color="secondary" endIcon={<ArrowForwardIcon />} sx={{ minHeight: 56, px: 3, color: '#FFFFFF', whiteSpace: 'nowrap' }}>
-                            Find plots
-                        </Button>
-                    </Box>
-                </Paper>
-
-                {hasSearched && (
-                    <Box aria-live="polite" sx={{ mt: 3 }}>
-                        {matchingProjects.length > 0 ? matchingProjects.map((project) => {
-                            const matchingSizes = project.plotSizes.filter((size) => !criteria.area || getPlotArea(size) === Number(criteria.area));
-
-                            return (
-                                <Paper key={project.slug} elevation={0} sx={{ p: { xs: 2.5, md: 3 }, border: '1px solid #E7E5E4', borderRadius: '8px' }}>
-                                    <Box sx={{ display: 'flex', flexDirection: { xs: 'column', sm: 'row' }, justifyContent: 'space-between', gap: 2 }}>
-                                        <Box>
-                                            <Typography component="h3" sx={{ color: '#0F172A', fontFamily: '"Poppins", sans-serif', fontWeight: 600, fontSize: '1.3rem' }}>
-                                                {project.name}
-                                            </Typography>
-                                            <Typography sx={{ color: '#64748B', mt: 0.5 }}>{project.location}</Typography>
-                                            <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, mt: 1.5 }}>
-                                                {matchingSizes.map((size) => (
-                                                    <Chip
-                                                        key={size}
-                                                        label={getPlotArea(size) ? `${size} (${getPlotArea(size).toLocaleString('en-IN')} sq. ft.)` : size}
-                                                        size="small"
-                                                        sx={{ backgroundColor: '#F5F5F2' }}
-                                                    />
-                                                ))}
-                                            </Box>
-                                            <Typography sx={{ color: '#64748B', fontSize: '0.9rem', mt: 1.5 }}>
-                                                Price on request — we’ll confirm current rates and check them against your budget.
-                                            </Typography>
-                                        </Box>
-                                        <Box sx={{ display: 'flex', flexDirection: { xs: 'column', sm: 'row' }, alignItems: { sm: 'center' }, gap: 1.5 }}>
-                                            <Button component={Link} href={`/projects/${project.slug}`} variant="outlined" sx={{ whiteSpace: 'nowrap' }}>
-                                                Project details
-                                            </Button>
-                                            <Button onClick={() => openWhatsApp(project.name)} variant="contained" startIcon={<WhatsAppIcon />} sx={{ backgroundColor: '#25D366', color: '#FFFFFF', whiteSpace: 'nowrap', '&:hover': { backgroundColor: '#20BA5A' } }}>
-                                                Check price
-                                            </Button>
-                                        </Box>
-                                    </Box>
-                                </Paper>
-                            );
-                        }) : (
-                            <Paper elevation={0} sx={{ p: { xs: 2.5, md: 3 }, border: '1px solid #E7E5E4', borderRadius: '8px' }}>
-                                <Typography sx={{ color: '#0F172A', fontFamily: '"Poppins", sans-serif', fontWeight: 600, fontSize: '1.15rem' }}>
-                                    No listed project matches those preferences just yet.
-                                </Typography>
-                                <Typography sx={{ color: '#64748B', mt: 0.75, mb: 2 }}>
-                                    Send us what you’re looking for and our team can help check your options.
-                                </Typography>
-                                <Button onClick={() => openWhatsApp()} variant="contained" startIcon={<WhatsAppIcon />} sx={{ backgroundColor: '#25D366', color: '#FFFFFF', '&:hover': { backgroundColor: '#20BA5A' } }}>
-                                    Ask our team
-                                </Button>
-                            </Paper>
-                        )}
-                    </Box>
-                )}
-            </Container>
-        </Box>
+        <section id="plot-finder" className={styles.section}>
+            <div className={styles.inner}>
+                <h1>Find your plot in <em>Bengaluru.</em></h1>
+                <form className={styles.panel} onSubmit={event => { event.preventDefault(); setSearched(true); }}>
+                    <div className={styles.query}>
+                        <SearchIcon aria-hidden="true" />
+                        <input aria-label="Describe the plots you want" placeholder="2 plots near Hoskote, 30 × 40 ft each, under ₹80 lakh total"
+                            value={query} onChange={event => updateQuery(event.target.value)} />
+                        <button type="submit">Search plots</button>
+                    </div>
+                    <div className={styles.filters}>
+                        <label>Number of plots<input type="number" min="1" step="1" placeholder="Any quantity" value={filters.count} onChange={e => change('count', e.target.value)} /></label>
+                        <label>Size per plot<input placeholder="30 × 40 or 1,200 sq ft" value={filters.size}
+                            ref={el => el?.setCustomValidity(filters.size && !size ? 'Enter dimensions in feet or an area in square feet.' : '')}
+                            onChange={e => change('size', e.target.value)} />{size?.sides && <small>{size.area.toLocaleString('en-IN')} sq ft each</small>}</label>
+                        <label>Preferred area<input placeholder="Anywhere in Bengaluru" value={filters.location} onChange={e => change('location', e.target.value)} /></label>
+                        <label>Max budget (₹ lakh)<input type="number" min="0.00001" step="any" placeholder="Any budget" value={filters.budget} onChange={e => change('budget', e.target.value)} /></label>
+                    </div>
+                    {filters.budget && <fieldset className={styles.basis}>
+                        <legend>{clarifyBudget ? 'Is this budget for all plots or for each plot?' : 'Budget applies to'}</legend>
+                        {[['total','All plots together'], ['each','Each plot']].map(([value, label]) => (
+                            <label key={value}><input type="radio" name="basis" required={clarifyBudget}
+                                checked={filters.basis === value} onChange={() => change('basis', value)} /> {label}</label>
+                        ))}
+                    </fieldset>}
+                </form>
+                <div aria-live="polite">
+                    {searched && <div className={styles.results}>
+                        <h2>{matching.length ? 'Matching projects' : projects.length ? 'No plots match these requirements' : 'No plots listed yet'}</h2>
+                        {matching.map(project => <p key={project.slug}><Link href={'/projects/' + project.slug}>{project.name}</Link> · {project.location}</p>)}
+                        {!matching.length && <a href={site.whatsappUrl + '?text=' + encodeURIComponent(requirements)} target="_blank" rel="noopener noreferrer">
+                            <WhatsAppIcon fontSize="small" /> Send my requirements on WhatsApp
+                        </a>}
+                    </div>}
+                </div>
+            </div>
+        </section>
     );
 }

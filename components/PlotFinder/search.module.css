@@ -1,0 +1,35 @@
+﻿.section {
+    background: radial-gradient(ellipse at top right, #283c4b, transparent 63%), #101b2d;
+    padding: clamp(145px, 16vw, 220px) 22px clamp(65px, 9vw, 130px);
+    color: #f8f8f6;
+}
+.inner { max-width: 1080px; margin: auto; }
+.inner h1 { margin: 0 0 32px; font: 550 clamp(2.4rem, 5.4vw, 4.8rem)/1.09 var(--font-poppins), sans-serif; letter-spacing: -.055em; }
+.inner h1 em { color: #e1bd82; font-style: normal; }
+.panel { background: #faf9f5; color: #162238; padding: 12px; border-radius: 16px; }
+.query { display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 16px; border: 1px solid #c8c3b7; border-radius: 9px; background: white; }
+.query svg { color: #86652f; }
+.query input { flex: 1; min-width: 0; padding: 10px 0; font-size: 1rem; }
+.query button { background: #d6af70; color: #111d2d; border-radius: 6px; padding: 13px 22px; font-weight: 700; cursor: pointer; }
+.query button:hover { background: #e5c38b; }
+.filters { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 16px; padding: 20px 10px 8px; }
+.filters label { font-size: .82rem; font-weight: 650; }
+.filters input { display: block; margin-top: 5px; width: 100%; min-width: 0; background: white; padding: 9px; border: 1px solid #d7d4cb; border-radius: 5px; font-size: .94rem; font-weight: 400; }
+.filters small { font-weight: 400; color: #475569; }
+.basis { margin: 16px 10px 6px; border: 0; }
+.basis legend { font-weight: 600; margin-bottom: 5px; }
+.basis label { display: inline-block; margin-right: 18px; }
+.panel :focus-visible { outline: 2px solid #836026; outline-offset: 2px; }
+.results { margin-top: 24px; }
+.results h2 { font-size: 1.35rem; font-weight: 600; }
+.results a { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; text-decoration: underline; color: #efd39f; }
+@media (max-width: 760px) {
+    .filters { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px 10px; }
+    .section { padding-inline: 16px; }
+}
+@media (max-width: 560px) {
+    .query { display: grid; grid-template-columns: auto minmax(0,1fr); padding: 10px; }
+    .query button { grid-column: 1 / -1; }
+    .filters { padding-inline: 2px; }
+    .filters input { font-size: 1rem; }
+}

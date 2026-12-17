@@ -8,7 +8,6 @@ import Image from 'next/image';
 
 const footerNavItems = [
     { label: 'Home', id: 'home' },
-    { label: 'Projects', id: 'projects' },
     { label: 'Partners', id: 'partners', isRoute: true },
     { label: 'Refer & Earn', id: 'referrals', isRoute: true }
 ];

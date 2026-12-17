@@ -6,7 +6,6 @@ import { motion } from 'framer-motion';
 import DirectionsIcon from '@mui/icons-material/Directions';
 import AccessTimeIcon from '@mui/icons-material/AccessTime';
 import LocationOnIcon from '@mui/icons-material/LocationOn';
-import { projectData } from '@/data/projectData';
 
 export default function Location({ project }) {
     const location = (project && project.landmarks && project.landmarks.length > 0) ? {
@@ -14,7 +13,8 @@ export default function Location({ project }) {
         mapLink: project.mapLink || '',
         hubs: project.landmarks,
         description: project.locationDescription
-    } : projectData.location;
+    } : null;
+    if (!location) return null;
 
     const handleOpenMap = () => {
         window.open(location.mapLink, '_blank');

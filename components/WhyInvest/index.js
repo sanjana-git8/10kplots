@@ -12,7 +12,7 @@ export default function WhyInvest() {
     const { whyInvest, contact } = projectData;
 
     const handleWhatsAppRedirect = () => {
-        const message = "Hello, I am interested in Snycon Green Woods. Please share current plot availability and pricing.";
+        const message = "Hello, I am interested in residential plots. Please share current plot availability and pricing.";
         const encodedMessage = encodeURIComponent(message);
         const url = `https://wa.me/${contact.whatsapp}?text=${encodedMessage}`;
         window.open(url, '_blank');

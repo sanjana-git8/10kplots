@@ -1,8 +1,4 @@
-import Image from 'next/image';
 import { Box, Button, Container, Typography } from '@mui/material';
-import { projects } from '@/data/projects';
-
-const project = projects[0];
 
 export default function Hero() {
     return (
@@ -18,16 +14,6 @@ export default function Hero() {
                 backgroundColor: '#0F172A',
             }}
         >
-            <Image
-                src={project.image}
-                alt={`${project.name} in ${project.location}`}
-                fill
-                priority
-                quality={90}
-                sizes="100vw"
-                className="tenk-hero-kenburns"
-                style={{ objectFit: 'cover', objectPosition: 'center 46%' }}
-            />
             <Box
                 sx={{
                     position: 'absolute',
@@ -76,7 +62,7 @@ export default function Hero() {
                             textShadow: '0 4px 24px rgba(0,0,0,0.3)',
                         }}
                     >
-                        Snycon Green Woods
+                        10KPlots
                     </Typography>
                     <Typography
                         sx={{
@@ -88,7 +74,7 @@ export default function Hero() {
                             mb: 1,
                         }}
                     >
-                        Thoughtfully planned villa plots on Kolar Highway, Thoranahalli.
+                        Tell us where you want to buy a residential plot.
                     </Typography>
                     <Typography
                         sx={{
@@ -100,7 +86,7 @@ export default function Hero() {
                             mb: 4,
                         }}
                     >
-                        Compare plot sizes, tell us your budget, and get clear details from our team.
+                        Share your preferred plot size and budget with our team.
                     </Typography>
                     <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1.5 }}>
                         <Button
@@ -112,7 +98,7 @@ export default function Hero() {
                             Find your plot
                         </Button>
                         <Button
-                            href="#projects"
+                            href="#contact"
                             variant="outlined"
                             sx={{
                                 px: 3,
@@ -123,7 +109,7 @@ export default function Hero() {
                                 '&:hover': { borderColor: '#FFFFFF', backgroundColor: 'rgba(255,255,255,0.1)' },
                             }}
                         >
-                            Explore the project
+                            Contact us
                         </Button>
                     </Box>
                 </Box>

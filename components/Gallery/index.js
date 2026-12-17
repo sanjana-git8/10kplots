@@ -6,12 +6,9 @@ import { motion, AnimatePresence } from 'framer-motion';
 import CloseIcon from '@mui/icons-material/Close';
 import ArrowBackIosNewIcon from '@mui/icons-material/ArrowBackIosNew';
 import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos';
-import { projectData } from '@/data/projectData';
 
 export default function Gallery({ project }) {
-    const gallery = (project && project.gallery && project.gallery.length > 0)
-        ? project.gallery
-        : projectData.gallery;
+    const gallery = project?.gallery || [];
     const [activeImageIndex, setActiveImageIndex] = useState(null);
 
     const handleOpenLightbox = (index) => {

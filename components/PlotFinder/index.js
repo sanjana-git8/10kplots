@@ -38,7 +38,7 @@ export default function PlotFinder() {
                     {Object.entries(fields).map(([key, [label, options, hint]]) => {
                         const value = data[key];
                         return <div key={key}>
-                            <Choice label={label} value={value} options={[...options, other]} onChange={next => update({ [key]: next })} />
+                            <Choice label={label} value={value} options={options} onChange={next => update({ [key]: next })} />
                             {value === other && <label>Specify {label.toLowerCase()}
                                 <input placeholder={hint} value={data.custom[key] || ''} onChange={event =>
                                     update({ custom: { ...data.custom, [key]: event.target.value } })} />

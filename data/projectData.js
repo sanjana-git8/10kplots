@@ -1,6 +1,8 @@
+import site from './site.js';
+
 export const projectData = {
     contact: {
-        whatsapp: "919966278884",
+        whatsapp: site.whatsapp,
     },
     story: {
         title: "A Legacy of Lands and Life.",

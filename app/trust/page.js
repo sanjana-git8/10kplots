@@ -27,6 +27,7 @@ import Footer from '@/components/Footer';
 import FloatingWhatsApp from '@/components/FloatingWhatsApp';
 
 import { projectData } from '@/data/projectData';
+import site from '@/data/site';
 
 export default function TrustCenterPage() {
     const [reviewIndex, setReviewIndex] = useState(0);
@@ -229,7 +230,7 @@ export default function TrustCenterPage() {
                             variant="contained" 
                             color="secondary"
                             startIcon={<CloudDownloadIcon />}
-                            onClick={() => window.open('tel:+919966278884')}
+                            onClick={() => window.open('tel:+91' + site.phone)}
                             sx={{ py: 1.8, px: 3, color: '#FFFFFF' }}
                         >
                             Get Transparency Folder

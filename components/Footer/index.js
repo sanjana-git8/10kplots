@@ -65,7 +65,7 @@ export default function Footer() {
                                     height={48} 
                                     alt={site.logoAlt} 
                                     title="10KPlots - Secure Your Footprint"
-                                    style={{ objectFit: 'contain', mixBlendMode: 'screen' }}
+                                    style={{ objectFit: 'contain', backgroundColor: '#000' }}
                                 />
                                 <Typography
                                     variant="h3"

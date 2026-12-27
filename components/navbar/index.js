@@ -130,7 +130,7 @@ export default function Navbar() {
                                 height={56} 
                                 alt={site.logoAlt} 
                                 title="10KPlots - Invest in Land. Invest in Life."
-                                style={{ objectFit: 'contain', filter: 'invert(1)' }}
+                                style={{ objectFit: 'contain', backgroundColor: '#000' }}
                             />
                         </Box>
 

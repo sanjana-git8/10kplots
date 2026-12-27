@@ -7,27 +7,17 @@
 .inner h1 { margin: 0 0 32px; font: 550 clamp(2.4rem, 5.4vw, 4.8rem)/1.09 var(--font-poppins), sans-serif; letter-spacing: -.055em; }
 .inner h1 em { color: #e1bd82; font-style: normal; }
 .panel { background: #faf9f5; color: #162238; padding: 12px; border-radius: 16px; }
-.query { display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 16px; border: 1px solid #c8c3b7; border-radius: 9px; background: white; }
-.query svg { color: #86652f; }
-.query input { flex: 1; min-width: 0; padding: 10px 0; font-size: 1rem; }
-.query button { background: #d6af70; color: #111d2d; border-radius: 6px; padding: 13px 22px; font-weight: 700; cursor: pointer; }
-.query button:hover { background: #e5c38b; }
 .filters { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px 20px; }
 .filters label { font-size: .82rem; font-weight: 650; }
 .filters input { display: block; margin-top: 5px; width: 100%; min-width: 0; background: white; padding: 9px; border: 1px solid #d7d4cb; border-radius: 5px; font-size: .94rem; font-weight: 400; }
 .filters small { font-weight: 400; color: #475569; }
-.basis { margin: 16px 10px 6px; border: 0; }
-.basis legend { font-weight: 600; margin-bottom: 5px; }
-.basis label { display: inline-block; margin-right: 18px; }
 .panel :focus-visible { outline: 2px solid #836026; outline-offset: 2px; }
-.results { margin-top: 24px; }
-.results h2 { font-size: 1.35rem; font-weight: 600; }
-.results a { text-decoration: underline; color: #715224; }
 .inner h1 { margin-bottom: 12px; }
 .inner > p { margin: 0 0 24px; font-size: 1.1rem; }
 .panel { padding: clamp(16px, 3vw, 34px); }
 .panel h2, .description, .choices legend { display: block; margin: 24px 0 12px; font-size: 1.1rem; font-weight: 650; }
-.choices { border: none; padding: 0; margin: 24px 0 0; min-width: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.choices { border: none; padding: 0; margin: 0; min-width: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.panel .choices legend { margin-top: 0; }
 .choices label { display: flex; align-items: center; gap: 8px; padding: 10px 13px; min-height: 44px; background: white; border: 1px solid #ccc6ba; border-radius: 9px; cursor: pointer; }
 .choices label:has(:checked) { background: #f9ebd1; border-color: #997033; }
 .panel input { accent-color: #78541e; }
@@ -46,13 +36,9 @@
 @media (max-width: 899.95px) {
     .filters { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px 10px; }
     .section { padding: 108px 16px 48px; }
+    .choices input { width: 18px; height: 18px; flex: none; margin: 0; }
     .panel { line-height: 1.45; }
     .panel :is(input, select, textarea, button), .description { scroll-margin-top: 92px; }
-    .query input { border: 0; width: 100%; font-family: inherit; }
-    .query button { border: 0; font-family: inherit; font-size: 1rem; }
-    .choices input, .basis input { width: 18px; height: 18px; flex: none; margin: 0; }
-    .basis { padding: 0; margin-inline: 0; min-width: 0; }
-    .basis label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
     .send { line-height: 1.5; }
     .actions > * { min-height: 50px; }
     .filters small button { min-height: 44px; background: transparent; border: 0; }
@@ -63,10 +49,6 @@
     .inner h1 em { white-space: nowrap; }
     .inner > p { font-size: 1rem; line-height: 1.5; margin: 0 4px 18px; }
     .panel { padding: 16px 12px; }
-    .query { display: grid; grid-template-columns: auto minmax(0,1fr); padding: 0; gap: 8px; background: transparent; border: none; }
-    .query svg { grid-area: 1 / 1; z-index: 1; margin-left: 10px; pointer-events: none; }
-    .query input { grid-area: 1 / 1 / 2 / -1; padding: 12px 8px 12px 42px; border: 1px solid #ccc6ba; border-radius: 8px; }
-    .query button { grid-column: 1 / -1; min-height: 46px; }
     .filters, .actions { display: grid; grid-template-columns: minmax(0,1fr); }
     .choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .choices label { padding: 10px 8px; gap: 6px; font-size: .9rem; line-height: 1.35; min-height: 48px; overflow-wrap: anywhere; }

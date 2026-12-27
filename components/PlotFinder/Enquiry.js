@@ -6,13 +6,12 @@ import MicIcon from '@mui/icons-material/Mic';
 import MailOutlineIcon from '@mui/icons-material/MailOutlined';
 import site from '@/data/site';
 import { formatEnquiry, links } from '@/lib/enquiry.mjs';
-import { parseQuery } from './search.mjs';
 import styles from './search.module.css';
 
 export const Enquiry = createContext(null);
 
 export function EnquiryProvider({ children }) {
-    const state = useState(() => ({ ...parseQuery(''), query: '', custom: {}, types: [], description: '', timeline: '', role: '' }));
+    const state = useState(() => ({ budget: '', location: '', custom: {}, types: [], description: '', timeline: '', role: '' }));
     return <Enquiry.Provider value={state}>{children}</Enquiry.Provider>;
 }
 

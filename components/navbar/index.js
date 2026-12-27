@@ -98,11 +98,10 @@ export default function Navbar() {
             <AppBar
                 position="fixed"
                 sx={{
-                    background: '#000000', // Pure black
-                    backdropFilter: 'blur(16px)',
-                    WebkitBackdropFilter: 'blur(16px)',
-                    boxShadow: scrolled ? '0 10px 30px -10px rgba(0, 0, 0, 0.5)' : 'none',
-                    borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
+                    background: '#FFFFFF',
+                    color: '#162238',
+                    boxShadow: scrolled ? '0 6px 20px rgba(15, 23, 42, 0.10)' : 'none',
+                    borderBottom: '1px solid #E2E8F0',
                     transition: 'all 0.5s cubic-bezier(0.16, 1, 0.3, 1)',
                     pt: scrolled ? 1.5 : 2.5,
                     pb: scrolled ? 1.5 : 2.5,
@@ -132,7 +131,7 @@ export default function Navbar() {
                                 height={56} 
                                 alt={site.logoAlt} 
                                 title="10KPlots - Invest in Land. Invest in Life."
-                                style={{ objectFit: 'contain' }} 
+                                style={{ objectFit: 'contain', filter: 'invert(1)' }}
                             />
                         </Box>
 
@@ -150,7 +149,7 @@ export default function Navbar() {
                                             fontSize: '0.85rem',
                                             letterSpacing: '0.15em',
                                             textTransform: 'uppercase',
-                                            color: isActive ? '#C59D5F' : '#FFFFFF',
+                                            color: isActive ? '#855C21' : '#162238',
                                             cursor: 'pointer',
                                             position: 'relative',
                                             pb: 0.5,
@@ -166,7 +165,7 @@ export default function Navbar() {
                                                 transition: 'width 0.4s cubic-bezier(0.16, 1, 0.3, 1)'
                                             },
                                             '&:hover': {
-                                                color: '#B68A45',
+                                                color: '#855C21',
                                                 '&::after': {
                                                     width: '100%'
                                                 }
@@ -189,11 +188,11 @@ export default function Navbar() {
                                 onClick={handleDrawerToggle}
                                 sx={{
                                     display: { md: 'none' },
-                                    color: '#FFFFFF',
+                                    color: '#162238',
                                     padding: 1,
-                                    border: '1px solid rgba(255, 255, 255, 0.15)',
+                                    border: '1px solid #CBD5E1',
                                     borderRadius: '4px',
-                                    backgroundColor: 'rgba(255, 255, 255, 0.05)'
+                                    backgroundColor: '#F8FAFC'
                                 }}
                             >
                                 <MenuIcon />
@@ -205,8 +204,8 @@ export default function Navbar() {
                                 onClick={() => handleNavClick({ id: 'contact' })}
                                 sx={{
                                     display: { xs: 'none', md: 'inline-flex' },
-                                    borderColor: '#C59D5F',
-                                    color: '#C59D5F',
+                                    borderColor: '#162238',
+                                    color: '#162238',
                                     fontSize: '0.75rem',
                                     letterSpacing: '0.15em',
                                     fontFamily: '"Inter", sans-serif',
@@ -216,9 +215,9 @@ export default function Navbar() {
                                     py: 1,
                                     borderRadius: '4px',
                                     '&:hover': {
-                                        borderColor: '#B68A45',
+                                        borderColor: '#162238',
                                         color: '#FFFFFF',
-                                        backgroundColor: '#B68A45'
+                                        backgroundColor: '#162238'
                                     }
                                 }}
                             >
@@ -256,7 +255,7 @@ export default function Navbar() {
                         <IconButton
                             onClick={handleDrawerToggle}
                             sx={{
-                                color: '#C59D5F',
+                                color: '#855C21',
                                 border: '1px solid #E7E5E4',
                                 borderRadius: '50%'
                             }}
@@ -289,7 +288,7 @@ export default function Navbar() {
                                                 fontSize: '1rem',
                                                 letterSpacing: '0.1em',
                                                 textTransform: 'uppercase',
-                                                color: isActive ? '#C59D5F' : '#0F172A'
+                                                color: isActive ? '#855C21' : '#0F172A'
                                             }}
                                         >
                                             {item.label}

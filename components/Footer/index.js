@@ -42,7 +42,7 @@ export default function Footer() {
         <Box
             component="footer"
             sx={{
-                backgroundColor: '#000000', // Pure black
+                background: 'linear-gradient(180deg, #213348 0%, #141D2A 100%)',
                 color: '#FFFFFF', // White text color for contrast
                 pt: { xs: 8, md: 12 },
                 pb: 6,
@@ -65,7 +65,7 @@ export default function Footer() {
                                     height={48} 
                                     alt={site.logoAlt} 
                                     title="10KPlots - Secure Your Footprint"
-                                    style={{ objectFit: 'contain' }} 
+                                    style={{ objectFit: 'contain', mixBlendMode: 'screen' }}
                                 />
                                 <Typography
                                     variant="h3"
@@ -86,7 +86,7 @@ export default function Footer() {
                                 variant="body2"
                                 sx={{
                                     fontFamily: '"Inter", sans-serif',
-                                    color: '#94A3B8',
+                                    color: '#CBD5E1',
                                     maxWidth: '380px',
                                     lineHeight: 1.7,
                                     fontSize: '0.9rem',
@@ -111,11 +111,11 @@ export default function Footer() {
                                         fontSize: '0.85rem',
                                         letterSpacing: '0.15em',
                                         textTransform: 'uppercase',
-                                        color: '#94A3B8',
+                                        color: '#E2E8F0',
                                         cursor: 'pointer',
                                         transition: 'color 0.3s ease',
                                         '&:hover': {
-                                            color: '#C59D5F'
+                                            color: '#EAC58C'
                                         }
                                     }}
                                 >
@@ -142,7 +142,7 @@ export default function Footer() {
                         variant="caption"
                         sx={{
                             fontFamily: '"Inter", sans-serif',
-                            color: 'rgba(248, 250, 252, 0.4)',
+                            color: '#AAB9CC',
                             fontSize: '0.72rem',
                             letterSpacing: '0.08em',
                             textTransform: 'uppercase',

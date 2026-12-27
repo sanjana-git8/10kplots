@@ -1,83 +1,114 @@
-﻿'use client';
+'use client';
 
-import { useState } from 'react';
+import { useContext, useState } from 'react';
 import Link from 'next/link';
 import SearchIcon from '@mui/icons-material/Search';
-import WhatsAppIcon from '@mui/icons-material/WhatsApp';
-import site from '@/data/site';
 import { projects } from '@/data/projects';
+import { fields, types, other, roles, timelines } from '@/data/enquiryOptions.mjs';
+import { searchFilters } from '@/lib/enquiry.mjs';
 import { parseQuery, readSize, matchesProject } from './search.mjs';
+import { Enquiry, Actions } from './Enquiry';
 import styles from './search.module.css';
 
+function Choice({ label, value, options, onChange }) {
+    return <label>{label}
+        <select value={value} onChange={event => onChange(event.target.value)}>
+            <option value="">Select {label.toLowerCase()}</option>
+            {options.map(item => <option key={item} value={item}>{label === 'Budget' && Number(item) ? '₹' + item + ' lakh' : item}</option>)}
+        </select>
+    </label>;
+}
+
+function searchProblem(data, filters) {
+    if (data.types.length && !data.types.includes('Plot')) return 'Search covers plots only. Send your enquiry for other property types.';
+    if (filters.size && !readSize(filters.size)) return 'For search, enter dimensions in feet or an area in square feet.';
+    if (filters.count && !/^[1-9]\d*$/.test(filters.count)) return 'For search, enter a whole number of plots.';
+    if (filters.budget && !(Number(filters.budget) > 0)) return 'For search, enter a positive budget in lakhs.';
+    if (filters.count > 1 && (filters.budget || filters.minimum) && !filters.basis) return 'For search, choose whether the budget covers each plot or all plots.';
+}
+
 export default function PlotFinder() {
-    const [query, setQuery] = useState('');
-    const [filters, setFilters] = useState(() => parseQuery(''));
+    const [data, setData] = useContext(Enquiry);
     const [searched, setSearched] = useState(false);
+    const filters = searchFilters(data);
     const size = readSize(filters.size);
+    const problem = searched && searchProblem(data, filters);
+    const matching = searched && !problem ? projects.filter(project => matchesProject(project, filters)) : [];
 
-    function updateQuery(value) {
-        const previous = parseQuery(query);
-        const next = parseQuery(value);
-        setFilters(current => Object.fromEntries(Object.entries(next).map(([key, parsed]) =>
-            [key, parsed === previous[key] ? current[key] : parsed]
-        )));
-        setQuery(value);
+    function update(changes) {
+        setData({ ...data, ...changes });
         setSearched(false);
     }
 
-    function change(field, value) {
-        setFilters(current => ({ ...current, [field]: value }));
-        setSearched(false);
+    function updateQuery(query) {
+        const previous = parseQuery(data.query);
+        const changes = { query };
+        for (const [key, parsed] of Object.entries(parseQuery(query))) {
+            if (parsed !== previous[key]) changes[key] = parsed;
+        }
+        update(changes);
     }
 
-    const clarifyBudget = Number(filters.count) > 1 && !!filters.budget && !filters.basis;
-    const matching = searched ? projects.filter(project => matchesProject(project, filters)) : [];
-    const requirements = [
-        'Hello 10KPlots, please check availability for my plot requirements.',
-        query && 'Original request: ' + query,
-        filters.count && 'Number of plots: ' + filters.count,
-        filters.size && 'Size per plot: ' + filters.size + ' (' + size?.area + ' sq ft)',
-        filters.location && 'Preferred area: ' + filters.location,
-        filters.budget && 'Budget: ₹' + filters.budget + ' lakh ' + (filters.basis === 'each' ? 'per plot' : 'total'),
-    ].filter(Boolean).join('\n');
-
-    return (
-        <section id="plot-finder" className={styles.section}>
-            <div className={styles.inner}>
-                <h1>Find your plot in <em>Bengaluru.</em></h1>
-                <form className={styles.panel} onSubmit={event => { event.preventDefault(); setSearched(true); }}>
-                    <div className={styles.query}>
-                        <SearchIcon aria-hidden="true" />
-                        <input aria-label="Describe the plots you want" placeholder="2 plots near Hoskote, 30 × 40 ft each, under ₹80 lakh total"
-                            value={query} onChange={event => updateQuery(event.target.value)} />
-                        <button type="submit">Search plots</button>
-                    </div>
-                    <div className={styles.filters}>
-                        <label>Number of plots<input type="number" min="1" step="1" placeholder="Any quantity" value={filters.count} onChange={e => change('count', e.target.value)} /></label>
-                        <label>Size per plot<input placeholder="30 × 40 or 1,200 sq ft" value={filters.size}
-                            ref={el => el?.setCustomValidity(filters.size && !size ? 'Enter dimensions in feet or an area in square feet.' : '')}
-                            onChange={e => change('size', e.target.value)} />{size?.sides && <small>{size.area.toLocaleString('en-IN')} sq ft each</small>}</label>
-                        <label>Preferred area<input placeholder="Anywhere in Bengaluru" value={filters.location} onChange={e => change('location', e.target.value)} /></label>
-                        <label>Max budget (₹ lakh)<input type="number" min="0.00001" step="any" placeholder="Any budget" value={filters.budget} onChange={e => change('budget', e.target.value)} /></label>
-                    </div>
-                    {filters.budget && <fieldset className={styles.basis}>
-                        <legend>{clarifyBudget ? 'Is this budget for all plots or for each plot?' : 'Budget applies to'}</legend>
-                        {[['total','All plots together'], ['each','Each plot']].map(([value, label]) => (
-                            <label key={value}><input type="radio" name="basis" required={clarifyBudget}
-                                checked={filters.basis === value} onChange={() => change('basis', value)} /> {label}</label>
-                        ))}
-                    </fieldset>}
-                </form>
+    return <section id="plot-finder" className={styles.section}>
+        <div className={styles.inner}>
+            <h1>Welcome to <em>10K Plots</em></h1>
+            <p>Tell us what you are looking for in and around Hoskote. Fill in as much or as little as you like.</p>
+            <form className={styles.panel} onSubmit={event => { event.preventDefault(); setSearched(true); }}>
+                <div className={styles.query}>
+                    <SearchIcon aria-hidden="true" />
+                    <input aria-label="Describe the plots you want" placeholder="2 plots near Hoskote, 30 × 40 ft each, under ₹80 lakh total"
+                        value={data.query} onChange={event => updateQuery(event.target.value)} />
+                    <button type="submit">Search plots</button>
+                </div>
                 <div aria-live="polite">
                     {searched && <div className={styles.results}>
-                        <h2>{matching.length ? 'Matching projects' : projects.length ? 'No plots match these requirements' : 'No plots listed yet'}</h2>
+                        <h2>{problem || (matching.length ? 'Matching plot projects' : projects.length ? 'No plots match these requirements' : 'No plots listed yet')}</h2>
                         {matching.map(project => <p key={project.slug}><Link href={'/projects/' + project.slug}>{project.name}</Link> · {project.location}</p>)}
-                        {!matching.length && <a href={site.whatsappUrl + '?text=' + encodeURIComponent(requirements)} target="_blank" rel="noopener noreferrer">
-                            <WhatsAppIcon fontSize="small" /> Send my requirements on WhatsApp
-                        </a>}
+                        {!matching.length && <p>You can still send your requirements below.</p>}
                     </div>}
                 </div>
-            </div>
-        </section>
-    );
+                <fieldset className={styles.choices}>
+                    <legend>1. What are you looking for?</legend>
+                    {types.map(type => <label key={type}>
+                        <input type="checkbox" checked={data.types.includes(type)} onChange={event =>
+                            update({ types: event.target.checked ? [...data.types, type] : data.types.filter(item => item !== type) })} />
+                        {type}
+                    </label>)}
+                </fieldset>
+                <h2>2. Budget and location</h2>
+                <div className={styles.filters}>
+                    {Object.entries(fields).map(([key, [label, options, hint]]) => {
+                        const value = data[key];
+                        const choices = value && value !== other && !options.includes(value) ? [...options, value] : options;
+                        return <div key={key}>
+                            <Choice label={label} value={value} options={[...choices, other]} onChange={next => update({ [key]: next })} />
+                            {value === other && <label>Specify {label.toLowerCase()}
+                                <input placeholder={hint} value={data.custom[key] || ''} onChange={event =>
+                                    update({ custom: { ...data.custom, [key]: event.target.value } })} />
+                            </label>}
+                            {value !== other && data.custom[key]?.trim() && <small>Also included: {data.custom[key]} <button type="button"
+                                onClick={() => update({ custom: { ...data.custom, [key]: '' } })}>Remove</button></small>}
+                            {key === 'size' && size?.sides && <small>{size.area.toLocaleString('en-IN')} sq ft each</small>}
+                        </div>;
+                    })}
+                </div>
+                {(filters.budget || filters.minimum) && <fieldset className={styles.basis}>
+                    <legend>Budget applies to</legend>
+                    {[['total','All plots together'], ['each','Each plot'], ['', 'Undecided']].map(([value, label]) => (
+                        <label key={value}><input type="radio" name="basis" checked={data.basis === value} onChange={() => update({ basis: value })} /> {label}</label>
+                    ))}
+                </fieldset>}
+                <h2>3. Your plans</h2>
+                <div className={styles.filters}>
+                    <Choice label="Buying timeline" options={timelines} value={data.timeline} onChange={timeline => update({ timeline })} />
+                    <Choice label="Enquiring as" options={roles} value={data.role} onChange={role => update({ role })} />
+                </div>
+                <label className={styles.description}>4. Additional Requirements / Description
+                    <textarea rows={3} placeholder="Describe your requirements, preferred location, plot size, budget, or any other details..."
+                        value={data.description} onChange={event => update({ description: event.target.value })} />
+                </label>
+                <Actions />
+            </form>
+        </div>
+    </section>;
 }

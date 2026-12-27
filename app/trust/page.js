@@ -229,7 +229,7 @@ export default function TrustCenterPage() {
                             variant="contained" 
                             color="secondary"
                             startIcon={<CloudDownloadIcon />}
-                            onClick={() => window.open('tel:9743351519')}
+                            onClick={() => window.open('tel:+919966278884')}
                             sx={{ py: 1.8, px: 3, color: '#FFFFFF' }}
                         >
                             Get Transparency Folder

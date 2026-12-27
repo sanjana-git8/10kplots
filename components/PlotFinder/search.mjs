@@ -52,17 +52,22 @@ function locationKey(text) {
 
 export function matchesProject(project, filters) {
     const places = [project.location, project.searchLocation, project.region, project.city].filter(Boolean);
-    if (filters.location && !places.some(place => locationKey(place).includes(locationKey(filters.location)))) return false;
+    const locations = filters.locations || [filters.location];
+    if (filters.location && !locations.some(area => places.some(place => locationKey(place).includes(locationKey(area))))) return false;
     // Each inventory row describes one plot size, its available count and its unit price in rupees.
     const rows = project.inventory ?? (project.plotSizes || []).map(size => ({ size }));
     const desired = readSize(filters.size);
-    if (!rows.length) return !filters.size && !filters.count && !filters.budget;
+    if (!rows.length) return !filters.size && !filters.count && !filters.budget && !filters.minimum;
     return rows.some(row => {
         const size = readSize(String(row.size || ''));
         if (desired && (size?.area !== desired.area || (desired.sides && size.sides !== desired.sides))) return false;
         if (row.available === 0 || (filters.count && !(row.available >= Number(filters.count)))) return false;
-        if (!filters.budget) return true;
+        if (!filters.budget && !filters.minimum) return true;
         const units = filters.basis === 'total' ? Number(filters.count || 1) : 1;
-        return row.priceRupees > 0 && row.priceRupees * units <= Number(filters.budget) * 100000;
+        const price = row.priceRupees * units / 100000;
+        if (!(price > 0)) return false;
+        if (filters.minimum && !filters.budget) return price > filters.minimum;
+        if (filters.minimum === 0 && filters.budget === 25) return price < 25;
+        return price >= (filters.minimum || 0) && price <= Number(filters.budget);
     });
 }

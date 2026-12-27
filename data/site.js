@@ -1,7 +1,7 @@
 const site = {
     company: "10KPlots",
-    phone: "9743351519",
-    whatsapp: "919743351519",
+    phone: "9966278884",
+    whatsapp: "919966278884",
     tagline: "Invest in Land. Invest in Life.",
     email: "info@10kplots.in",
     logo: "/logo.png",

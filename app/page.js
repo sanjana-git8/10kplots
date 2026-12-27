@@ -2,6 +2,7 @@ import { Box } from '@mui/material';
 
 import Navbar from '@/components/navbar';
 import PlotFinder from '@/components/PlotFinder';
+import { EnquiryProvider } from '@/components/PlotFinder/Enquiry';
 import SimpleAbout from '@/components/SimpleAbout';
 import WhyInvest from '@/components/WhyInvest';
 import Contact from '@/components/Contact';
@@ -25,10 +26,12 @@ export default function Home() {
             <Navbar />
 
             <Box component="main" id="home" sx={{ flexGrow: 1 }}>
-                <PlotFinder />
-                <SimpleAbout />
-                <WhyInvest />
-                <Contact />
+                <EnquiryProvider>
+                    <PlotFinder />
+                    <SimpleAbout />
+                    <WhyInvest />
+                    <Contact />
+                </EnquiryProvider>
             </Box>
 
             <Footer />

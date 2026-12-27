@@ -1,6 +1,6 @@
 export const projectData = {
     contact: {
-        whatsapp: "919743351519",
+        whatsapp: "919966278884",
     },
     story: {
         title: "A Legacy of Lands and Life.",

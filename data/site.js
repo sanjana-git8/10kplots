@@ -3,7 +3,7 @@ const site = {
     phone: "9966278884",
     whatsapp: "919966278884",
     tagline: "Invest in Land. Invest in Life.",
-    email: "info@10kplots.in",
+    email: "info@10kplots.com",
     logo: "/logo.png",
     website: "www.10kplots.com",
     logoAlt: "10KPlots - Premium Residential Layouts",

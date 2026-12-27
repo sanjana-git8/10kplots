@@ -11,7 +11,7 @@ export default function SimpleAbout() {
                     <Typography variant="overline" sx={{ color: '#C59D5F', fontFamily: '"Inter", sans-serif', fontWeight: 600, letterSpacing: '0.3em' }}>ABOUT 10KPLOTS</Typography>
                     <Typography variant="h2" sx={{ color: '#0F172A', fontFamily: '"Poppins", sans-serif', fontSize: { xs: '2.2rem', md: '3.2rem' }, fontWeight: 600, mt: 1, mb: 3 }}>What is 10KPlots?</Typography>
                     <Typography sx={{ maxWidth: 760, color: '#64748B', fontFamily: '"Inter", sans-serif', fontSize: { xs: '1rem', md: '1.15rem' }, lineHeight: 1.9 }}>
-                        10KPlots helps people discover and invest in carefully selected plotted developments. We make it easier to understand the project, location, approvals, and investment opportunity before you decide.
+                        10K Plots is a growing real estate platform committed to connecting people with their dream properties. We believe every great future begins with the right piece of land.
                     </Typography>
                 </Container>
             </Box>

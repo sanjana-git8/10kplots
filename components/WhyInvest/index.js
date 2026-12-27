@@ -38,7 +38,7 @@ export default function WhyInvest() {
         <Box
             id="why-invest"
             sx={{
-                backgroundColor: '#F8F8F6', // Luxury Off White background
+                backgroundColor: '#0F172A',
                 py: { xs: 6, md: 16 },
                 position: 'relative',
                 overflow: 'hidden'
@@ -79,7 +79,7 @@ export default function WhyInvest() {
                         sx={{
                             fontFamily: '"Inter", sans-serif',
                             letterSpacing: '0.3em',
-                            color: '#C59D5F',
+                            color: '#E1BD82',
                             fontWeight: 600,
                             fontSize: '0.85rem',
                             display: 'block',
@@ -91,7 +91,7 @@ export default function WhyInvest() {
                     <Typography
                         variant="h2"
                         sx={{
-                            color: '#0F172A',
+                            color: '#FFFFFF',
                             fontSize: { xs: '2rem', sm: '2.5rem', md: '3.25rem' },
                             fontWeight: 600,
                             fontFamily: '"Poppins", sans-serif',
@@ -141,8 +141,8 @@ export default function WhyInvest() {
                                             flexDirection: 'column',
                                             justifyContent: 'space-between',
                                             p: { xs: 2.5, sm: 5 },
-                                            backgroundColor: '#FFFFFF',
-                                            border: '1px solid #EAEAE6',
+                                            backgroundColor: '#192941',
+                                            border: '1px solid #34465E',
                                             borderRadius: '12px',
                                             boxShadow: '0 4px 20px rgba(15, 23, 42, 0.02)',
                                             transition: 'all 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
@@ -151,7 +151,7 @@ export default function WhyInvest() {
                                                 borderColor: '#C59D5F',
                                                 boxShadow: '0 20px 40px -10px rgba(15, 23, 42, 0.08)',
                                                 '& .number-box': {
-                                                    color: '#C59D5F',
+                                                    color: '#E1BD82',
                                                     transform: 'scale(1.1)'
                                                 }
                                             }
@@ -166,7 +166,7 @@ export default function WhyInvest() {
                                                         fontFamily: '"Poppins", sans-serif',
                                                         fontWeight: 800,
                                                         fontSize: '2rem',
-                                                        color: 'rgba(197, 157, 95, 0.25)',
+                                                        color: '#E1BD82',
                                                         transition: 'all 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
                                                         lineHeight: 1
                                                     }}
@@ -178,7 +178,7 @@ export default function WhyInvest() {
                                                     sx={{
                                                         fontFamily: '"Poppins", sans-serif',
                                                         fontWeight: 700,
-                                                        color: '#C59D5F',
+                                                        color: '#E1BD82',
                                                         backgroundColor: 'rgba(197, 157, 95, 0.05)',
                                                         px: 2,
                                                         py: 0.5,
@@ -200,7 +200,7 @@ export default function WhyInvest() {
                                                     fontSize: { xs: '1.25rem', sm: '1.4rem' },
                                                     fontWeight: 600,
                                                     fontFamily: '"Poppins", sans-serif',
-                                                    color: '#0F172A',
+                                                    color: '#FFFFFF',
                                                     mb: 2,
                                                     lineHeight: 1.3
                                                 }}
@@ -213,7 +213,7 @@ export default function WhyInvest() {
                                                 <Typography
                                                     variant="body1"
                                                     sx={{
-                                                        color: '#64748B',
+                                                        color: '#CBD5E1',
                                                         fontSize: '0.95rem',
                                                         lineHeight: 1.7,
                                                         mb: reason.bullets ? 2.5 : 0
@@ -228,12 +228,12 @@ export default function WhyInvest() {
                                                 <Box sx={{ p: 0, display: 'flex', flexDirection: 'column', gap: 1.5 }}>
                                                     {reason.bullets.map((bullet, bIdx) => (
                                                         <Box key={bIdx} sx={{ display: 'flex', alignItems: 'flex-start', gap: 1.5 }}>
-                                                            <CheckCircleOutlinedIcon sx={{ color: '#C59D5F', fontSize: '1.1rem', mt: '3px', flexShrink: 0 }} />
+                                                            <CheckCircleOutlinedIcon sx={{ color: '#E1BD82', fontSize: '1.1rem', mt: '3px', flexShrink: 0 }} />
                                                             <Typography
                                                                 variant="body2"
                                                                 sx={{
                                                                     fontFamily: '"Inter", sans-serif',
-                                                                    color: '#475569',
+                                                                    color: '#CBD5E1',
                                                                     fontSize: '0.9rem',
                                                                     lineHeight: 1.55
                                                                 }}

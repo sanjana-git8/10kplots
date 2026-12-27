@@ -36,7 +36,9 @@ export default function Home() {
 
             <Footer />
 
-            <FloatingWhatsApp />
+            <Box sx={{ display: { xs: 'none', md: 'block' } }}>
+                <FloatingWhatsApp />
+            </Box>
         </Box>
     );
 }

@@ -44,15 +44,15 @@ export default function Footer() {
             sx={{
                 background: 'linear-gradient(180deg, #213348 0%, #141D2A 100%)',
                 color: '#FFFFFF', // White text color for contrast
-                pt: { xs: 8, md: 12 },
-                pb: 6,
+                pt: { xs: 5, md: 12 },
+                pb: { xs: 'calc(24px + env(safe-area-inset-bottom))', md: 6 },
                 borderTop: '1px solid rgba(255, 255, 255, 0.08)',
                 position: 'relative',
                 zIndex: 10
             }}
         >
             <Container maxWidth="xl">
-                <Grid container spacing={6} sx={{ justifyContent: 'space-between' }}>
+                <Grid container spacing={{ xs: 3, md: 6 }} sx={{ justifyContent: 'space-between' }}>
 
                     {/* Brand Presentation Block */}
                     <Grid size={{ xs: 12, md: 5 }}>
@@ -100,16 +100,16 @@ export default function Footer() {
 
                     {/* Quick Navigation Links Block */}
                     <Grid size={{ xs: 12, md: 6 }} sx={{ display: 'flex', alignItems: 'center', justifyContent: { xs: 'flex-start', md: 'flex-end' } }}>
-                        <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: { xs: 3, sm: 4 }, justifyContent: { xs: 'flex-start', md: 'flex-end' } }}>
+                        <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: { xs: 1.5, sm: 4 }, justifyContent: { xs: 'flex-start', md: 'flex-end' } }}>
                             {footerNavItems.map((item) => (
                                 <Typography
-                                    key={item.id}
+                                    key={item.id} component="button"
                                     onClick={() => handleFooterNavClick(item)}
                                     sx={{
                                         fontFamily: '"Inter", sans-serif',
                                         fontWeight: 500,
-                                        fontSize: '0.85rem',
-                                        letterSpacing: '0.15em',
+                                        fontSize: '0.85rem', minHeight: 44, p: 0, border: 0, background: 'transparent',
+                                        letterSpacing: { xs: '0.04em', sm: '0.15em' },
                                         textTransform: 'uppercase',
                                         color: '#E2E8F0',
                                         cursor: 'pointer',
@@ -127,7 +127,7 @@ export default function Footer() {
 
                 </Grid>
 
-                <Divider sx={{ borderColor: 'rgba(255, 255, 255, 0.1)', my: 6 }} />
+                <Divider sx={{ borderColor: 'rgba(255, 255, 255, 0.1)', my: { xs: 3, md: 6 } }} />
 
                 {/* Legal Disclaimer & Copyright info */}
                 <Box

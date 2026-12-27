@@ -103,8 +103,7 @@ export default function Navbar() {
                     boxShadow: scrolled ? '0 6px 20px rgba(15, 23, 42, 0.10)' : 'none',
                     borderBottom: '1px solid #E2E8F0',
                     transition: 'all 0.5s cubic-bezier(0.16, 1, 0.3, 1)',
-                    pt: scrolled ? 1.5 : 2.5,
-                    pb: scrolled ? 1.5 : 2.5,
+                    py: { xs: 0.75, md: scrolled ? 1.5 : 2.5 },
                 }}
             >
                 <Container maxWidth="xl">
@@ -180,18 +179,28 @@ export default function Navbar() {
 
                         {/* Actions and Triggers - Right Section */}
                         <Box sx={{ display: 'flex', flex: { xs: 'none', md: 1 }, justifyContent: 'flex-end', alignItems: 'center' }}>
-                            {/* Mobile Navigation Trigger */}
+                            <Button
+                                href="/#enquiry-details"
+                                sx={{
+                                    display: { xs: 'inline-flex', md: 'none' },
+                                    mr: 1.5, px: 2, minHeight: 44, borderRadius: '10px',
+                                    backgroundColor: '#162238', color: '#fff',
+                                    textTransform: 'none', letterSpacing: 0,
+                                    '&:hover': { backgroundColor: '#273B54' }
+                                }}
+                            >
+                                Enquire now
+                            </Button>
                             <IconButton
                                 color="inherit"
                                 aria-label="open navigation drawer"
-                                edge="start"
                                 onClick={handleDrawerToggle}
                                 sx={{
                                     display: { md: 'none' },
                                     color: '#162238',
-                                    padding: 1,
+                                    padding: 1.125,
                                     border: '1px solid #CBD5E1',
-                                    borderRadius: '4px',
+                                    borderRadius: '10px',
                                     backgroundColor: '#F8FAFC'
                                 }}
                             >
@@ -253,6 +262,7 @@ export default function Navbar() {
                 <Box>
                     <Box sx={{ display: 'flex', justifyContent: 'flex-end', mb: 6 }}>
                         <IconButton
+                                aria-label="Close navigation"
                             onClick={handleDrawerToggle}
                             sx={{
                                 color: '#855C21',

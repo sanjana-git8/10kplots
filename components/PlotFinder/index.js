@@ -56,7 +56,7 @@ export default function PlotFinder() {
             <form className={styles.panel} onSubmit={event => { event.preventDefault(); setSearched(true); }}>
                 <div className={styles.query}>
                     <SearchIcon aria-hidden="true" />
-                    <input aria-label="Describe the plots you want" placeholder="2 plots near Hoskote, 30 × 40 ft each, under ₹80 lakh total"
+                    <input aria-label="Describe the plots you want" enterKeyHint="search" placeholder="2 plots near Hoskote"
                         value={data.query} onChange={event => updateQuery(event.target.value)} />
                     <button type="submit">Search plots</button>
                 </div>
@@ -103,7 +103,7 @@ export default function PlotFinder() {
                     <Choice label="Buying timeline" options={timelines} value={data.timeline} onChange={timeline => update({ timeline })} />
                     <Choice label="Enquiring as" options={roles} value={data.role} onChange={role => update({ role })} />
                 </div>
-                <label className={styles.description}>4. Additional Requirements / Description
+                <label id="enquiry-details" className={styles.description}>4. Additional Requirements / Description
                     <textarea rows={3} placeholder="Describe your requirements, preferred location, plot size, budget, or any other details..."
                         value={data.description} onChange={event => update({ description: event.target.value })} />
                 </label>

@@ -43,14 +43,34 @@
 .actions > * { display: flex; flex: 1 1 auto; align-items: center; justify-content: center; gap: 8px; cursor: pointer; padding: 13px 12px; border: 1px solid #a6b0bd; background: white; color: #162238; border-radius: 8px; font: inherit; font-weight: 600; text-decoration: none; }
 .actions > :first-child { background: #08784d; border-color: #08784d; color: white; }
 .actions > *:hover { filter: brightness(.93); }
-@media (max-width: 760px) {
+@media (max-width: 899.95px) {
     .filters { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px 10px; }
-    .section { padding-inline: 16px; }
+    .section { padding: 108px 16px 48px; }
+    .panel { line-height: 1.45; }
+    .panel :is(input, select, textarea, button), .description { scroll-margin-top: 92px; }
+    .query input { border: 0; width: 100%; font-family: inherit; }
+    .query button { border: 0; font-family: inherit; font-size: 1rem; }
+    .choices input, .basis input { width: 18px; height: 18px; flex: none; margin: 0; }
+    .basis { padding: 0; margin-inline: 0; min-width: 0; }
+    .basis label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
+    .send { line-height: 1.5; }
+    .actions > * { min-height: 50px; }
+    .filters small button { min-height: 44px; background: transparent; border: 0; }
 }
 @media (max-width: 560px) {
-    .query { display: grid; grid-template-columns: auto minmax(0,1fr); padding: 10px; }
-    .query button { grid-column: 1 / -1; }
+    .section { padding: 96px 12px 36px; }
+    .inner h1 { font-size: clamp(1.6rem, 7.6vw, 2.35rem); margin: 0 4px 10px; }
+    .inner h1 em { white-space: nowrap; }
+    .inner > p { font-size: 1rem; line-height: 1.5; margin: 0 4px 18px; }
+    .panel { padding: 16px 12px; }
+    .query { display: grid; grid-template-columns: auto minmax(0,1fr); padding: 0; gap: 8px; background: transparent; border: none; }
+    .query svg { grid-area: 1 / 1; z-index: 1; margin-left: 10px; pointer-events: none; }
+    .query input { grid-area: 1 / 1 / 2 / -1; padding: 12px 8px 12px 42px; border: 1px solid #ccc6ba; border-radius: 8px; }
+    .query button { grid-column: 1 / -1; min-height: 46px; }
     .filters, .actions { display: grid; grid-template-columns: minmax(0,1fr); }
-    .choices label { width: 100%; }
-    .filters input { font-size: 1rem; }
+    .choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .choices label { padding: 10px 8px; gap: 6px; font-size: .9rem; line-height: 1.35; min-height: 48px; overflow-wrap: anywhere; }
+    .panel h2, .description, .choices legend { font-size: 1rem; }
+    .actions > * { font-size: .95rem; line-height: 1.35; }
+    .panel textarea { min-height: 124px; }
 }

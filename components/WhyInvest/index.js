@@ -39,7 +39,7 @@ export default function WhyInvest() {
             id="why-invest"
             sx={{
                 backgroundColor: '#F8F8F6', // Luxury Off White background
-                py: { xs: 12, md: 16 },
+                py: { xs: 6, md: 16 },
                 position: 'relative',
                 overflow: 'hidden'
             }}
@@ -73,7 +73,7 @@ export default function WhyInvest() {
             <Container maxWidth="xl" sx={{ position: 'relative', zIndex: 1 }}>
                 
                 {/* Heading Panel */}
-                <Box sx={{ textAlign: 'center', mb: { xs: 8, md: 10 } }}>
+                <Box sx={{ textAlign: 'center', mb: { xs: 4, md: 10 } }}>
                     <Typography
                         variant="overline"
                         sx={{
@@ -115,7 +115,7 @@ export default function WhyInvest() {
                 </Box>
 
                 {/* Reasons Grid */}
-                <Grid container spacing={4} sx={{ mb: 10 }}>
+                <Grid container spacing={{ xs: 2, md: 4 }} sx={{ mb: { xs: 4, md: 10 } }}>
                     {whyInvest.reasons.map((reason, index) => {
                         return (
                             <Grid
@@ -140,7 +140,7 @@ export default function WhyInvest() {
                                             display: 'flex',
                                             flexDirection: 'column',
                                             justifyContent: 'space-between',
-                                            p: { xs: 4, sm: 5 },
+                                            p: { xs: 2.5, sm: 5 },
                                             backgroundColor: '#FFFFFF',
                                             border: '1px solid #EAEAE6',
                                             borderRadius: '12px',
